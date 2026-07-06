@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disciplina em Change Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --text: #f5f2eb;
+      --muted: #b5ada0;
+      --accent: #ff5a36;
+      --accent-2: #f5f2eb;
+      --surface: #1a1a1a;
+      --surface-2: #26211f;
+      --line: rgba(245, 242, 235, 0.16);
+      --ok: #7ddf9b;
+      --warn: #ffd166;
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-body: Inter, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+    }
+
+    body {
+      overflow: hidden;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .app {
+      min-height: 100vh;
+      background:
+        linear-gradient(90deg, rgba(245, 242, 235, 0.04) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(245, 242, 235, 0.04) 1px, transparent 1px),
+        radial-gradient(circle at 20% 20%, rgba(255, 90, 54, 0.18), transparent 30%),
+        var(--bg);
+      background-size: 72px 72px, 72px 72px, auto, auto;
+    }
+
+    .topbar {
+      position: fixed;
+      z-index: 30;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(15, 15, 15, 0.84);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 900;
+    }
+
+    .brand span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-link,
+    .ghost-button,
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      background: rgba(245, 242, 235, 0.06);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    .primary-button {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #160b08;
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      padding-top: 64px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: calc(100vh - 64px);
+      padding: clamp(28px, 5vw, 76px);
+    }
+
+    .slide.active {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+      gap: clamp(28px, 4vw, 64px);
+      align-items: stretch;
+      animation: rise 420ms ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 12ch;
+      font-size: clamp(58px, 10vw, 132px);
+    }
+
+    h2 {
+      max-width: 12ch;
+      font-size: clamp(48px, 7vw, 100px);
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 28px 0 0;
+      color: var(--accent-2);
+      font-size: clamp(20px, 2.2vw, 34px);
+      font-weight: 700;
+      line-height: 1.18;
+    }
+
+    .slide-number {
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+      min-height: 0;
+      border-left: 1px solid var(--line);
+      padding-left: clamp(22px, 3vw, 42px);
+    }
+
+    .big-stat {
+      font-family: var(--font-display);
+      font-size: clamp(70px, 10vw, 150px);
+      line-height: 0.9;
+      color: var(--accent);
+    }
+
+    .stat-caption {
+      max-width: 420px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.4vw, 22px);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .sequence {
+      display: grid;
+      gap: 12px;
+    }
+
+    .sequence div,
+    .mini-card {
+      border: 1px solid var(--line);
+      background: rgba(245, 242, 235, 0.05);
+      padding: 18px;
+    }
+
+    .sequence strong,
+    .mini-card strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    .poll-panel {
+      display: grid;
+      gap: 14px;
+      border: 1px solid var(--line);
+      background: rgba(15, 15, 15, 0.7);
+      padding: 18px;
+    }
+
+    .poll-title {
+      margin: 0;
+      font-weight: 900;
+      font-size: 17px;
+    }
+
+    .result-row {
+      display: grid;
+      grid-template-columns: 120px minmax(80px, 1fr) 44px;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .bar {
+      height: 12px;
+      background: rgba(245, 242, 235, 0.1);
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      transition: width 300ms ease;
+    }
+
+    .speaker-notes {
+      max-height: 46vh;
+      overflow: auto;
+      border: 1px solid var(--line);
+      background: rgba(245, 242, 235, 0.06);
+      padding: 18px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .speaker-notes h3 {
+      margin: 0 0 10px;
+      color: var(--text);
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .speaker-notes p {
+      margin: 0 0 12px;
+    }
+
+    .speaker-notes p:last-child {
+      margin-bottom: 0;
+    }
+
+    .nav {
+      position: fixed;
+      z-index: 40;
+      right: 22px;
+      bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .progress {
+      min-width: 82px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: rgba(15, 15, 15, 0.82);
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .qr-box {
+      display: grid;
+      gap: 10px;
+      justify-items: start;
+    }
+
+    #qr {
+      display: grid;
+      place-items: center;
+      width: 154px;
+      height: 154px;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .qr-url {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .participant {
+      min-height: 100vh;
+      overflow-y: auto;
+      background: var(--bg);
+    }
+
+    .participant body {
+      overflow: auto;
+    }
+
+    .participant-shell {
+      width: min(780px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 76px 18px 28px;
+    }
+
+    .live-strip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 58px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(15, 15, 15, 0.92);
+      backdrop-filter: blur(14px);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .participant-card {
+      display: grid;
+      gap: 18px;
+      border: 1px solid var(--line);
+      background: rgba(245, 242, 235, 0.05);
+      padding: 22px;
+    }
+
+    .participant-card h1 {
+      max-width: 10ch;
+      font-size: clamp(44px, 18vw, 86px);
+    }
+
+    .participant-card h2 {
+      max-width: 11ch;
+      font-size: clamp(38px, 15vw, 72px);
+    }
+
+    .participant-summary {
+      color: var(--text);
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.22;
+    }
+
+    .participant-detail {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .poll-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .poll-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      text-align: left;
+      font-weight: 900;
+    }
+
+    .poll-option.selected {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #160b08;
+    }
+
+    .participant-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .participant-nav button,
+    .menu-button {
+      min-height: 54px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .menu-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .menu-grid button {
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: rgba(245, 242, 235, 0.06);
+      text-align: left;
+      font-weight: 800;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 920px) {
+      body { overflow: auto; }
+
+      .slide,
+      .slide.active {
+        height: auto;
+        min-height: calc(100vh - 64px);
+        grid-template-columns: 1fr;
+      }
+
+      .visual {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 24px;
+      }
+
+      .speaker-notes {
+        max-height: none;
+      }
+
+      .topbar {
+        padding: 10px 12px;
+      }
+
+      .brand span:last-child {
+        max-width: 44vw;
+      }
+
+      .mode-link {
+        padding: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app"></div>
+
+  <script>
+    const PRESENTER_TOKEN = "change-discipline-demo";
+    const STORAGE_KEY = "change-discipline-live-state";
+    const VOTE_KEY = "change-discipline-votes";
+    const VOTER_KEY = "change-discipline-voter-id";
+    const CHANNEL = "change-discipline-live";
+
+    const slides = [
+      {
+        type: "cover",
+        eyebrow: "Change Management",
+        title: "Disciplina muda o jogo",
+        lead: "A diferença entre uma boa intenção e uma mudança sustentada é a cadência com que a organização executa.",
+        participant: "Mudança não falha por falta de desejo. Falha quando não vira rotina, decisão e acompanhamento.",
+        detail: "Nesta experiência, você acompanha a narrativa pelo celular e responde a momentos de reflexão ao vivo.",
+        note: "Abra com uma provocação: toda empresa quer mudar, mas poucas protegem a rotina que torna a mudança inevitável. Disciplina aqui não é rigidez; é o sistema que mantém foco quando a operação puxa a organização de volta ao velho padrão.",
+        visual: "qr"
+      },
+      {
+        eyebrow: "Slide 1",
+        title: "Mudança é comportamento, não comunicado",
+        lead: "Um e-mail anuncia. Um ritual repetido muda a forma como as pessoas trabalham.",
+        participant: "O anúncio cria consciência; disciplina cria adoção.",
+        detail: "Pense na última mudança importante que você viveu: o que realmente fez a equipe mudar o jeito de trabalhar?",
+        note: "Mostre a distinção entre comunicação e adoção. A disciplina aparece quando há responsáveis claros, práticas recorrentes, reforço de liderança e espaço para remover impedimentos.",
+        visual: "sequence",
+        sequence: [
+          ["Informar", "As pessoas entendem o que vai mudar."],
+          ["Praticar", "A rotina cria segurança e repetição."],
+          ["Reforçar", "Lideranças removem fricções e sustentam o foco."]
+        ]
+      },
+      {
+        eyebrow: "Slide 2",
+        title: "Sem cadência, tudo vira exceção",
+        lead: "Quando a mudança não tem ritmo, a urgência do dia sequestra a prioridade estratégica.",
+        participant: "Cadência é o antídoto contra a mudança que some depois do kick-off.",
+        detail: "Responda: qual prática mais costuma falhar quando a mudança entra na rotina real?",
+        note: "Use este slide para coletar percepção do grupo. Depois conecte os resultados à ideia de que disciplina é visibilidade: se ninguém mede, revisa ou decide, a mudança vira ruído.",
+        visual: "poll",
+        poll: {
+          id: "cadence",
+          question: "Onde a disciplina mais falha?",
+          options: ["Patrocínio", "Comunicação", "Treinamento", "Acompanhamento"]
+        }
+      },
+      {
+        eyebrow: "Slide 3",
+        title: "Disciplina protege energia",
+        lead: "Ela reduz improviso, retrabalho e ansiedade porque transforma ambiguidade em próximos passos.",
+        participant: "Disciplina não deixa a mudança mais pesada; ela tira peso da equipe.",
+        detail: "Quando as pessoas sabem o que muda, por quê, quando e como serão apoiadas, sobra mais energia para aprender.",
+        note: "Reforce o lado humano: disciplina em Change Management não é controle pelo controle. É cuidado operacional. As pessoas sofrem menos quando a mudança tem mapa, ritmo, responsáveis e feedback.",
+        visual: "stat",
+        stat: "4",
+        caption: "Perguntas que precisam estar vivas: o que muda, por que importa, quem decide, como aprendemos."
+      },
+      {
+        eyebrow: "Slide 4",
+        title: "O sistema vence a vontade",
+        lead: "Adoção sustentada nasce de mecanismos simples, visíveis e repetíveis.",
+        participant: "Mudar depende menos de força de vontade e mais do ambiente que torna o novo comportamento fácil de repetir.",
+        detail: "Escolha uma alavanca de disciplina para fortalecer na sua próxima mudança.",
+        note: "Apresente um modelo prático de disciplina: ritos, métricas, donos e feedback. O objetivo é tornar a mudança gerenciável sem burocratizar a experiência.",
+        visual: "sequence",
+        sequence: [
+          ["Ritos", "Checkpoints curtos, frequentes e orientados à decisão."],
+          ["Métricas", "Sinais de adoção, não só cronograma do projeto."],
+          ["Feedback", "Escuta ativa para ajustar a mudança enquanto ela acontece."]
+        ]
+      },
+      {
+        eyebrow: "Slide 5",
+        title: "Disciplina é confiança em movimento",
+        lead: "Ela mostra que a organização não está apenas pedindo mudança; está criando as condições para ela acontecer.",
+        participant: "Compromisso final: escolha uma disciplina que você vai proteger na próxima mudança.",
+        detail: "Leve uma ação pequena, recorrente e visível. É assim que mudança deixa de depender de entusiasmo inicial.",
+        note: "Feche com compromisso. Peça que cada pessoa escreva uma ação: um ritual semanal, uma métrica de adoção, um fórum de impedimentos ou um papel de liderança mais claro.",
+        visual: "poll",
+        poll: {
+          id: "commitment",
+          question: "Qual disciplina você vai proteger?",
+          options: ["Ritos", "Métricas", "Liderança", "Feedback"]
+        }
+      }
+    ];
+
+    const view = new URLSearchParams(location.search).get("view") || "presenter";
+    let current = clamp(Number(new URLSearchParams(location.search).get("slide")) || 0, 0, slides.length - 1);
+    let autoFollow = true;
+    let failures = 0;
+    const channel = "BroadcastChannel" in window ? new BroadcastChannel(CHANNEL) : null;
+    const app = document.getElementById("app");
+    const voterId = getVoterId();
+
+    function clamp(value, min, max) {
+      return Math.min(Math.max(value, min), max);
+    }
+
+    function audienceUrl() {
+      const url = new URL(location.href);
+      url.searchParams.set("view", "participant");
+      url.searchParams.delete("slide");
+      return url.href;
+    }
+
+    function presenterUrl() {
+      const url = new URL(location.href);
+      url.searchParams.set("view", "presenter");
+      url.searchParams.delete("slide");
+      return url.href;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function getVoterId() {
+      const existing = localStorage.getItem(VOTER_KEY);
+      if (existing) return existing;
+      const id = crypto && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
+      localStorage.setItem(VOTER_KEY, id);
+      return id;
+    }
+
+    function render() {
+      if (view === "participant") {
+        document.documentElement.classList.add("participant");
+        renderParticipant();
+      } else {
+        renderPresenter();
+      }
+    }
+
+    function renderPresenter() {
+      app.innerHTML = `
+        <header class="topbar">
+          <div class="brand"><span class="brand-mark">CM</span><span>Disciplina em Change Management</span></div>
+          <div class="top-actions">
+            <a class="mode-link" href="${escapeHtml(audienceUrl())}" target="_blank" rel="noreferrer">Participante</a>
+            <button class="ghost-button" id="resetVotes">Limpar votos</button>
+          </div>
+        </header>
+        <main class="deck" aria-live="polite">
+          ${slides.map((slide, index) => presenterSlide(slide, index)).join("")}
+        </main>
+        <nav class="nav" aria-label="Navegação de slides">
+          <button class="icon-button" id="prevSlide" aria-label="Slide anterior">‹</button>
+          <div class="progress"><span id="progressNow">${current + 1}</span>/${slides.length}</div>
+          <button class="icon-button" id="nextSlide" aria-label="Próximo slide">›</button>
+        </nav>
+      `;
+
+      document.getElementById("prevSlide").addEventListener("click", () => go(current - 1, true));
+      document.getElementById("nextSlide").addEventListener("click", () => go(current + 1, true));
+      document.getElementById("resetVotes").addEventListener("click", resetVotes);
+      document.addEventListener("keydown", handleKeys);
+      showPresenterSlide();
+      publishState();
+      loadVotes();
+      setInterval(loadVotes, 1800);
+    }
+
+    function presenterSlide(slide, index) {
+      const visual = renderVisual(slide);
+      return `
+        <section class="slide" data-slide="${index}">
+          <div class="stage">
+            <div>
+              <p class="eyebrow">${escapeHtml(slide.eyebrow)}</p>
+              ${slide.type === "cover" ? `<h1>${escapeHtml(slide.title)}</h1>` : `<h2>${escapeHtml(slide.title)}</h2>`}
+              <p class="lead">${escapeHtml(slide.lead)}</p>
+            </div>
+            <div class="speaker-notes">
+              <h3>Notas do apresentador</h3>
+              <p>${escapeHtml(slide.note)}</p>
+            </div>
+          </div>
+          <aside class="visual">
+            ${visual}
+            <div class="slide-number">${String(index + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}</div>
+          </aside>
+        </section>
+      `;
+    }
+
+    function renderVisual(slide) {
+      if (slide.visual === "qr") {
+        return `
+          <div class="qr-box">
+            <div id="qr" aria-label="QR code da visão do participante"></div>
+            <div class="qr-url">${escapeHtml(audienceUrl())}</div>
+          </div>
+          <div class="mini-card"><strong>Ao vivo</strong>O participante acompanha, navega manualmente se precisar e responde às perguntas pelo celular.</div>
+        `;
+      }
+
+      if (slide.visual === "stat") {
+        return `
+          <div>
+            <div class="big-stat">${escapeHtml(slide.stat)}</div>
+            <div class="stat-caption">${escapeHtml(slide.caption)}</div>
+          </div>
+        `;
+      }
+
+      if (slide.visual === "poll") {
+        return `
+          <section class="poll-panel" data-poll="${escapeHtml(slide.poll.id)}">
+            <p class="poll-title">${escapeHtml(slide.poll.question)}</p>
+            ${slide.poll.options.map((option) => `
+              <div class="result-row" data-option="${escapeHtml(option)}">
+                <span>${escapeHtml(option)}</span>
+                <div class="bar"><span></span></div>
+                <b>0%</b>
+              </div>
+            `).join("")}
+          </section>
+        `;
+      }
+
+      return `
+        <div class="sequence">
+          ${slide.sequence.map(([label, text]) => `
+            <div><strong>${escapeHtml(label)}</strong>${escapeHtml(text)}</div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function showPresenterSlide() {
+      document.querySelectorAll(".slide").forEach((slide, index) => {
+        slide.classList.toggle("active", index === current);
+      });
+      const progress = document.getElementById("progressNow");
+      if (progress) progress.textContent = current + 1;
+      const qr = document.getElementById("qr");
+      if (qr && !qr.dataset.ready && window.QRCode) {
+        qr.dataset.ready = "true";
+        new QRCode(qr, { text: audienceUrl(), width: 132, height: 132, correctLevel: QRCode.CorrectLevel.M });
+      } else if (qr && !window.QRCode) {
+        qr.textContent = "QR indisponível";
+      }
+    }
+
+    function handleKeys(event) {
+      if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") go(current + 1, true);
+      if (event.key === "ArrowLeft" || event.key === "PageUp") go(current - 1, true);
+    }
+
+    function go(next, shouldPublish) {
+      current = clamp(next, 0, slides.length - 1);
+      showPresenterSlide();
+      if (shouldPublish) publishState();
+    }
+
+    async function publishState() {
+      const data = { slide: current, updatedAt: Date.now() };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      if (channel) channel.postMessage({ type: "state", data });
+
+      try {
+        await fetch("/api/state", {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-control-token": PRESENTER_TOKEN },
+          body: JSON.stringify(data)
+        });
+      } catch (error) {
+        // The single-file local version uses localStorage/BroadcastChannel fallback.
+      }
+    }
+
+    function renderParticipant() {
+      app.innerHTML = `
+        <div class="live-strip">
+          <span id="liveStatus">Acompanhando apresentador</span>
+          <button class="ghost-button" id="toggleFollow">Pausar</button>
+        </div>
+        <main class="participant-shell">
+          <article class="participant-card" id="participantCard"></article>
+          <div class="participant-nav">
+            <button id="participantPrev">Anterior</button>
+            <button id="participantNext">Próximo</button>
+          </div>
+          <button class="menu-button" id="menuToggle">Menu</button>
+          <div class="menu-grid hidden" id="menuGrid">
+            ${slides.map((slide, index) => `<button data-jump="${index}">${index + 1}. ${escapeHtml(slide.title)}</button>`).join("")}
+          </div>
+        </main>
+      `;
+
+      document.getElementById("participantPrev").addEventListener("click", () => participantGo(current - 1));
+      document.getElementById("participantNext").addEventListener("click", () => participantGo(current + 1));
+      document.getElementById("toggleFollow").addEventListener("click", toggleFollow);
+      document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("menuGrid").classList.toggle("hidden"));
+      document.querySelectorAll("[data-jump]").forEach((button) => {
+        button.addEventListener("click", () => participantGo(Number(button.dataset.jump)));
+      });
+
+      renderParticipantSlide();
+      pollState();
+      setInterval(pollState, 1800);
+      if (channel) channel.onmessage = (event) => {
+        if (event.data.type === "state" && autoFollow) receiveState(event.data.data);
+      };
+    }
+
+    function renderParticipantSlide() {
+      const slide = slides[current];
+      const card = document.getElementById("participantCard");
+      card.innerHTML = `
+        <p class="eyebrow">${escapeHtml(slide.eyebrow)} · ${current + 1}/${slides.length}</p>
+        ${slide.type === "cover" ? `<h1>${escapeHtml(slide.title)}</h1>` : `<h2>${escapeHtml(slide.title)}</h2>`}
+        <div class="participant-summary">${escapeHtml(slide.participant)}</div>
+        <div class="participant-detail">${escapeHtml(slide.detail)}</div>
+        ${slide.poll ? participantPoll(slide.poll) : ""}
+      `;
+      card.querySelectorAll("[data-vote]").forEach((button) => {
+        button.addEventListener("click", () => vote(slide.poll.id, button.dataset.vote));
+      });
+      markSelectedVote();
+    }
+
+    function participantPoll(poll) {
+      return `
+        <section class="poll-panel">
+          <p class="poll-title">${escapeHtml(poll.question)}</p>
+          <div class="poll-options">
+            ${poll.options.map((option) => `<button class="poll-option" data-vote="${escapeHtml(option)}">${escapeHtml(option)}<span>→</span></button>`).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function participantGo(next) {
+      autoFollow = false;
+      current = clamp(next, 0, slides.length - 1);
+      renderParticipantSlide();
+      updateFollowStatus("Modo manual");
+    }
+
+    function toggleFollow() {
+      autoFollow = !autoFollow;
+      document.getElementById("toggleFollow").textContent = autoFollow ? "Pausar" : "Retomar";
+      updateFollowStatus(autoFollow ? "Acompanhando apresentador" : "Modo manual");
+      if (autoFollow) pollState();
+    }
+
+    function updateFollowStatus(text) {
+      const suffix = failures >= 3 ? " · sem conexão com API" : "";
+      document.getElementById("liveStatus").textContent = text + suffix;
+      document.getElementById("toggleFollow").textContent = autoFollow ? "Pausar" : "Retomar";
+    }
+
+    function receiveState(data) {
+      if (!autoFollow || !data || !Number.isInteger(Number(data.slide))) return;
+      current = clamp(Number(data.slide), 0, slides.length - 1);
+      renderParticipantSlide();
+      updateFollowStatus("Acompanhando apresentador");
+    }
+
+    async function pollState() {
+      if (!autoFollow) return;
+      try {
+        const response = await fetch("/api/state", { cache: "no-store" });
+        if (!response.ok) throw new Error("state unavailable");
+        const data = await response.json();
+        failures = data.error ? failures + 1 : 0;
+        receiveState(data);
+      } catch (error) {
+        failures += 1;
+        const local = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (local) receiveState(local);
+      }
+      updateFollowStatus(autoFollow ? "Acompanhando apresentador" : "Modo manual");
+    }
+
+    async function vote(pollId, option) {
+      const selectedKey = `vote-${pollId}`;
+      localStorage.setItem(selectedKey, option);
+      markSelectedVote();
+      recordLocalVote(pollId, option);
+      if (channel) channel.postMessage({ type: "votes" });
+
+      try {
+        await fetch("/api/vote", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ pollId, option, voterId })
+        });
+      } catch (error) {
+        // Local fallback already recorded the answer for rehearsal.
+      }
+    }
+
+    function markSelectedVote() {
+      const slide = slides[current];
+      if (!slide.poll) return;
+      const selected = localStorage.getItem(`vote-${slide.poll.id}`);
+      document.querySelectorAll("[data-vote]").forEach((button) => {
+        button.classList.toggle("selected", button.dataset.vote === selected);
+      });
+    }
+
+    function recordLocalVote(pollId, option) {
+      const votes = JSON.parse(localStorage.getItem(VOTE_KEY) || "{}");
+      votes[pollId] = votes[pollId] || {};
+      votes[pollId][option] = (votes[pollId][option] || 0) + 1;
+      localStorage.setItem(VOTE_KEY, JSON.stringify(votes));
+    }
+
+    async function loadVotes() {
+      let votes = {};
+      try {
+        const response = await fetch("/api/votes", { cache: "no-store" });
+        if (response.ok) votes = await response.json();
+      } catch (error) {
+        votes = JSON.parse(localStorage.getItem(VOTE_KEY) || "{}");
+      }
+      updateVotePanels(votes);
+    }
+
+    function updateVotePanels(votes) {
+      document.querySelectorAll("[data-poll]").forEach((panel) => {
+        const pollId = panel.dataset.poll;
+        const pollVotes = votes[pollId] || {};
+        const total = Object.values(pollVotes).reduce((sum, value) => sum + Number(value || 0), 0);
+        panel.querySelectorAll("[data-option]").forEach((row) => {
+          const option = row.dataset.option;
+          const count = Number(pollVotes[option] || 0);
+          const pct = total ? Math.round((count / total) * 100) : 0;
+          row.querySelector(".bar span").style.width = `${pct}%`;
+          row.querySelector("b").textContent = `${pct}%`;
+        });
+      });
+    }
+
+    function resetVotes() {
+      localStorage.removeItem(VOTE_KEY);
+      loadVotes();
+      if (channel) channel.postMessage({ type: "votes" });
+    }
+
+    if (channel && view === "presenter") {
+      channel.onmessage = (event) => {
+        if (event.data.type === "votes") loadVotes();
+      };
+    }
+
+    render();
+  </script>
+</body>
+</html>

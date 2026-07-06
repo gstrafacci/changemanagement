@@ -1,0 +1,11 @@
+name = "change-management-discipline"
+main = "worker.js"
+compatibility_date = "2026-07-06"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "SLIDE_STATE"
+id = "COLOQUE_AQUI_O_ID_DA_KV_NAMESPACE"
