@@ -2,7 +2,7 @@
 from pathlib import Path
 R = Path(__file__).parent
 src = lambda n: (R / 'src' / n).read_text()
-parts = {'<!--DEFS-->': src('defs.svg'), '/*ARTE*/': src('arte.js'), '/*SHOTS*/': src('shots.js'), '/*FRAMES*/': src('frames.js')}
+parts = {'<!--DEFS-->': src('defs.svg'), '/*ARTE*/': src('arte.js'), '/*SHOTS*/': src('shots.js'), '/*FRAMES*/': src('frames.js'), '/*ANIM*/': src('anim.js')}
 for tpl, out in [('storyboard.tpl.html', 'storyboard.html'), ('animacao.tpl.html', 'animacao.html')]:
     p = R / 'src' / tpl
     if not p.exists():

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>O chá que criou o p-valor</title>
+<style>
+:root{color-scheme:dark;--tinta:#1B1714;--papel:#EFE2C4;--amarelo:#F4C543;--vermelho:#D8432E;--barra:64px}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#0d0b0a;color:var(--papel);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#palco{--h:min(calc(100svh - var(--barra) - 16px),calc((100vw - 16px)*16/9));height:var(--h);width:calc(var(--h)*9/16);position:relative;overflow:hidden;background:var(--tinta);container-type:size}
+#palco>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tex{pointer-events:none;mix-blend-mode:multiply;will-change:transform}
+#vin{pointer-events:none;will-change:transform}
+#capa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqh;background:color-mix(in srgb,var(--tinta) 72%,transparent);text-align:center;padding:0 6cqw}
+#capa h1{margin:0;font:900 7.4cqw/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.02em;color:var(--papel)}
+#capa h1 span{color:var(--amarelo)}
+#capa p{margin:0;font-size:3.2cqw;color:#e6d8b8;max-width:80%}
+#iniciar{font:900 4.6cqw/1 "Arial Black",Arial,sans-serif;color:var(--tinta);background:var(--amarelo);border:.7cqw solid var(--tinta);box-shadow:0 0 0 .5cqw var(--amarelo);padding:3cqw 6cqw;cursor:pointer;letter-spacing:.02em}
+#iniciar:hover{background:#ffd45a}
+#iniciar:focus-visible{outline:4px solid var(--papel);outline-offset:6px}
+#contagem{display:none}
+.barra{height:var(--barra);display:flex;align-items:center;gap:14px}
+#reiniciar{font:800 15px system-ui;color:var(--tinta);background:var(--papel);border:3px solid var(--amarelo);padding:10px 18px;cursor:pointer;visibility:hidden}
+#reiniciar:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+#estado{font-size:13px;color:#b9ab8c;min-width:9em}
+</style>
+</head>
+<body>
+<!--DEFS-->
+<div id="palco" aria-label="Animação vertical 1080 por 1920">
+ <svg id="cena" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice"><g id="g"></g><g id="leg"></g></svg>
+ <svg id="tex" viewBox="0 0 1080 1920" preserveAspectRatio="none" aria-hidden="true"><rect width="1080" height="1920" filter="url(#papel)"/></svg>
+ <svg id="vin" viewBox="0 0 1080 1920" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="vg" cx="50%" cy="50%" r="75%"><stop offset="62%" stop-color="#1B1714" stop-opacity="0"/><stop offset="100%" stop-color="#1B1714" stop-opacity=".55"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#vg)"/></svg>
+ <svg id="contagem" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+ <div id="capa">
+  <h1>O chá que criou o <span>p-valor</span></h1>
+  <p>Animação de 60 segundos com som gerado no navegador. Ligue o áudio.</p>
+  <button id="iniciar" type="button">INICIAR ANIMAÇÃO</button>
+ </div>
+</div>
+<div class="barra"><button id="reiniciar" type="button">Reiniciar animação</button><span id="estado"></span></div>
+<script>
+{
+/*ARTE*/
+/*SHOTS*/
+/*FRAMES*/
+/*ANIM*/
+const DUR=SHOTS[SHOTS.length-1].t1,FPS=12;
+const $=id=>document.getElementById(id);
+const gEl=$('g'),legEl=$('leg'),capa=$('capa'),cont=$('contagem'),btnR=$('reiniciar'),estado=$('estado');
+
+/* três variações do contorno, trocadas a cada quadro para o tremor de linha do desenho à mão */
+{const base=document.getElementById('contorno');[5,11,23].forEach((sd,i)=>{const c=base.cloneNode(true);c.id='contorno'+i;const tb=c.querySelector('feTurbulence');tb.setAttribute('seed',sd);tb.setAttribute('numOctaves','1');const dm=c.querySelectorAll('feDisplacementMap')[1];dm.remove();c.querySelectorAll('feMergeNode')[1].setAttribute('in','SourceGraphic');base.parentNode.appendChild(c);});}
+
+let ultimoQ=-1,ultimaLeg=null;
+function desenha(t,q){
+ const f=quadro(t);gEl.innerHTML=f.g.replaceAll('url(#contorno)',`url(#contorno${q%3})`);
+ const pop=f.legT<1/FPS*1.5?1.12:1,chave=f.leg+'|'+pop;
+ if(chave!==ultimaLeg){ultimaLeg=chave;legEl.innerHTML=f.leg?G(`translate(540 1350) scale(${pop}) translate(-540 -1350)`,legenda(f.leg)):'';}
+}
+
+/* ---------- SOM: Web Audio, tudo sintetizado ---------- */
+let AC=null,MS=null,RUIDO=null;
+function audioIni(){
+ AC=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(AC.destination);
+ MS=AC.createGain();MS.gain.value=.9;MS.connect(comp);
+ RUIDO=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=RUIDO.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+function env(t,a,dec,pk){const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec);g.connect(MS);return g;}
+function osc(t,tipo,f0,f1,a,dec,pk){const o=AC.createOscillator();o.type=tipo;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+a+dec);o.connect(env(t,a,dec,pk));o.start(t);o.stop(t+a+dec+.05);}
+function ruido(t,dur,tipo,f,q,a,dec,pk,f1){const s=AC.createBufferSource();s.buffer=RUIDO;const b=AC.createBiquadFilter();b.type=tipo;b.frequency.setValueAtTime(f,t);if(f1)b.frequency.exponentialRampToValueAtTime(f1,t+dur);b.Q.value=q;s.connect(b);b.connect(env(t,a,dec,pk));s.start(t,Math.random());s.stop(t+dur+.05);}
+const SOM={
+ tambor:t=>{osc(t,'sine',140,48,.005,.32,.55);ruido(t,.12,'lowpass',900,.7,.002,.09,.12);},
+ porcelana:t=>{[2350,3170,4410,5620].forEach((f,i)=>osc(t+i*.004,'sine',f,0,.002,.5-i*.08,.07));osc(t+.09,'sine',2800,0,.002,.3,.04);},
+ grave:t=>{osc(t,'sine',65,0,.06,1.8,.35);osc(t,'triangle',98,0,.08,1.4,.12);},
+ vento:(t,d)=>ruido(t,d,'bandpass',420,.6,d*.4,d*.6,.16,700),
+ passaro:t=>{for(let i=0;i<3;i++)osc(t+i*.11,'sine',2600,3900,.01,.07,.05);},
+ passo:t=>ruido(t,.08,'lowpass',380,1,.004,.07,.28),
+ clique:t=>ruido(t,.03,'highpass',2500,1,.001,.025,.22),
+ tique:(t,k)=>osc(t,'square',k%2?1250:950,0,.001,.04,.05),
+ sino:(t,f)=>{osc(t,'sine',f,0,.004,1.3,.16);osc(t,'sine',f*2.76,0,.004,.6,.05);osc(t,'sine',f*5.4,0,.002,.25,.02);},
+ servir:(t,d)=>{for(let i=0;i<d/.07;i++)ruido(t+i*.07,.09,'bandpass',700+Math.random()*500,4,.01,.07,.12);},
+ madeira:t=>{osc(t,'sine',820,780,.001,.09,.35);osc(t,'sine',1240,0,.001,.05,.12);},
+ deslizar:(t,d)=>ruido(t,d,'bandpass',2600,1.5,d*.3,d*.7,.08,1800),
+ gole:t=>{osc(t,'sine',320,140,.01,.14,.25);},
+ lapis:(t,d)=>{for(let i=0;i<d/.09;i++)ruido(t+i*.09,.07,'bandpass',3800+Math.random()*1500,2,.01,.05,.09);},
+ pizz:(t,f)=>osc(t,'triangle',f,0,.003,.35,.22),
+ pagina:t=>ruido(t,.4,'highpass',900,.7,.05,.32,.22,5000),
+ carimbo:t=>{osc(t,'sine',110,36,.002,.45,.8);ruido(t,.15,'lowpass',600,.8,.002,.13,.35);},
+ alerta:t=>{osc(t,'triangle',660,0,.01,.18,.12);osc(t+.2,'triangle',880,0,.01,.25,.12);},
+ bip:(t,f)=>osc(t,'sine',f,0,.005,.18,.25)
+};
+function agenda(t0){
+ const at=(x,fn,...a)=>fn(t0+x,...a);
+ SHOTS.forEach(s=>{if(s.t0>0)at(s.t0,SOM.tambor);});
+ at(.35,SOM.porcelana);at(2.6,SOM.grave);at(5.6,SOM.vento,3);at(6.6,SOM.passaro);at(7.7,SOM.passaro);
+ for(let x=8.85;x<10.7;x+=.25)at(x,SOM.passo);
+ for(let x=10.85;x<12.95;x+=.083)at(x,SOM.clique);
+ for(let x=13.05,k=0;x<16.2;x+=.4,k++)at(x,SOM.tique,k);
+ at(16.75,SOM.porcelana);at(18.6,SOM.sino,1568);at(20.75,SOM.servir,1.6);at(22.55,SOM.madeira);at(22.72,SOM.madeira);
+ [24.3,25.1,25.9,26.7].forEach(x=>at(x,SOM.deslizar,.75));
+ at(28.2,SOM.gole);at(28.55,SOM.gole);
+ for(let i=0;i<8;i++)at(29.45+i*.11,SOM.pizz,392*Math.pow(2,i/12*2));
+ at(30.35,SOM.sino,1046);at(31.4,SOM.lapis,2.1);at(33.6,SOM.lapis,.4);
+ at(34.7,SOM.sino,1318);at(34.75,SOM.sino,1760);
+ [37.2,38.2,39.2].forEach((x,i)=>at(x,SOM.pizz,523+i*130));
+ at(40.42,SOM.pagina);at(43.8,SOM.carimbo);
+ for(let x=45.9;x<48.9;x+=.12)if(x<46.7||(x>46.7&&x<48)||x>48.1)at(x,SOM.clique);
+ at(49.8,SOM.alerta);at(50.8,SOM.alerta);
+ for(let x=53.05,k=0;x<56.3;x+=.5,k++)at(x,SOM.tique,k);
+ at(57.1,SOM.porcelana);at(58.5,SOM.tambor);at(58.5,SOM.sino,784);at(58.52,SOM.sino,1175);
+}
+
+/* ---------- REPRODUÇÃO ---------- */
+let raf=0,inicio=0,tocando=false;
+function contagem(n){cont.style.display='block';
+ const a=n===0?'':`<path d="M540 960 L540 560 A400 400 0 1 1 539.9 560 Z" fill="#3F5468" opacity=".55"/>`;
+ cont.innerHTML=`<rect width="1080" height="1920" fill="#1B1714"/><circle cx="540" cy="960" r="400" fill="none" stroke="#EFE2C4" stroke-width="10"/><circle cx="540" cy="960" r="330" fill="none" stroke="#EFE2C4" stroke-width="4"/>${a}<path d="M90 960 L990 960 M540 420 L540 1500" stroke="#EFE2C4" stroke-width="4"/><text x="540" y="1060" text-anchor="middle" font-size="300" font-weight="900" font-family="Arial Black,Arial,sans-serif" fill="#F4C543" stroke="#1B1714" stroke-width="16" paint-order="stroke">${n}</text>`;}
+function iniciar(){
+ capa.style.display='none';btnR.style.visibility='hidden';estado.textContent='';
+ try{if(AC)AC.close();}catch(e){}
+ try{audioIni();}catch(e){AC=null;}
+ const t0=AC?AC.currentTime+.05:0;
+ if(AC){[0,1,2].forEach(i=>SOM.bip(t0+i,i<2?660:990));agenda(t0+3);}
+ const p0=performance.now();
+ const passo=()=>{const e=(performance.now()-p0)/1000;
+  if(e<3){contagem(3-Math.floor(e));cont.querySelector('path').setAttribute('d',`M540 960 L540 560 A400 400 0 ${(e%1)>.5?1:0} 1 ${(540+400*Math.sin((e%1)*2*Math.PI)).toFixed(1)} ${(960-400*Math.cos((e%1)*2*Math.PI)).toFixed(1)} Z`);raf=requestAnimationFrame(passo);return;}
+  cont.style.display='none';inicio=p0+3000;tocando=true;ultimoQ=-1;raf=requestAnimationFrame(loop);};
+ raf=requestAnimationFrame(passo);
+}
+function loop(now){
+ const t=(now-inicio)/1000;
+ if(t>=DUR){desenha(DUR,Math.floor(DUR*FPS));tocando=false;btnR.style.visibility='visible';estado.textContent='Fim. 60 s.';return;}
+ const q=Math.floor(t*FPS);if(q!==ultimoQ){ultimoQ=q;desenha(q/FPS,q);}
+ raf=requestAnimationFrame(loop);
+}
+function reiniciar(){cancelAnimationFrame(raf);tocando=false;ultimaLeg=null;desenha(0,0);iniciar();}
+$('iniciar').addEventListener('click',iniciar);
+btnR.addEventListener('click',reiniciar);
+desenha(0,0);legEl.innerHTML='';ultimaLeg=null;
+window.__anim={quadro,desenha,DUR,SHOTS,pular:x=>{inicio-=x*1000;}};
+}
+</script>
+</body>
+</html>
