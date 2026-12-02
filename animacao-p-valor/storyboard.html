@@ -1,0 +1,534 @@
+<title>Storyboard p-valor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion: storyboard de estúdio, mesma folha de papel da prancha aprovada
+   IDEA parede de quadros numerados presa com fita, seguida da ficha técnica de cada tomada
+   PICTURE a grade de 22 quadros 9:16 e a régua de tempo proporcional dos atos
+   COLOUR papel, tinta e as seis cores de base; amarelo e vermelho só para legenda e marcações
+   TYPE Georgia para títulos, sans do sistema para fichas
+   LAYOUT régua de tempo no topo; grade de quadros; fichas em duas colunas que viram uma no celular */
+:root{color-scheme:light;--papel:#EFE2C4;--tinta:#1B1714;--sepia:#7A4A2E;--cha:#C98A3D;--verde:#6E8B4E;--ardosia:#3F5468;--amarelo:#F4C543;--vermelho:#D8432E}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--papel);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;margin:0}
+.textura{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;z-index:50}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5.4vw,58px);font-weight:900}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;margin-bottom:16px}
+.hero{background:var(--tinta);color:var(--papel)}
+.hero p{max-width:70ch;margin:12px 0 0;color:#e6d8b8}
+.hero h1 span{color:var(--amarelo)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+.kpis div{font-size:14px}
+.kpis b{display:block;font:900 30px/1 Georgia,serif;color:var(--amarelo)}
+.regua{display:flex;height:58px;border:3px solid var(--papel);margin-top:24px}
+.regua a{display:flex;align-items:center;justify-content:center;color:var(--tinta);text-decoration:none;font:800 13px system-ui;border-right:2px solid var(--tinta)}
+.regua a:last-child{border-right:0}
+.atos{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px}
+.atos i{display:inline-block;width:14px;height:14px;border:2px solid var(--papel);vertical-align:-2px;margin-right:6px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.q{position:relative;text-decoration:none;color:var(--tinta)}
+.q svg{display:block;width:100%;height:auto;border:3px solid var(--tinta);background:var(--tinta)}
+.q b{position:absolute;top:6px;left:6px;background:var(--tinta);color:var(--amarelo);font:900 15px/1 Georgia,serif;padding:5px 7px}
+.q span{display:block;font-size:12px;font-weight:700;margin-top:4px}
+.fichas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ficha{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;border:3px solid var(--tinta);background:#fff6;padding:14px;scroll-margin-top:16px}
+.ficha svg{display:block;width:100%;height:auto;border:2px solid var(--tinta)}
+.ficha h3{margin:0 0 4px;font:900 22px/1.1 Georgia,serif}
+.ficha h3 small{font:700 13px system-ui;margin-left:8px;color:var(--sepia)}
+.ficha .tr{font-style:italic;margin:0 0 8px}
+.ficha dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 10px;margin:0;font-size:14px;line-height:1.35}
+.ficha dt{font-weight:800}
+.ficha dd{margin:0}
+.leg{display:flex;flex-wrap:wrap;gap:4px}
+.leg span{background:var(--tinta);color:var(--amarelo);font:800 12px system-ui;padding:2px 6px;white-space:nowrap}
+.ok{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px 22px;font-size:15px}
+.ok div{border-top:3px solid var(--tinta);padding-top:8px}
+@media(max-width:980px){.fichas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ficha{grid-template-columns:110px minmax(0,1fr)}.ficha dl{grid-template-columns:minmax(0,1fr)}.ficha dt{margin-top:4px}.grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.q span{display:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="contorno" x="-15%" y="-15%" width="130%" height="130%">
+   <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/>
+   <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="n"/>
+   <feDisplacementMap in="d" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="dd"/>
+   <feFlood flood-color="#1B1714"/>
+   <feComposite in2="dd" operator="in" result="tinta"/>
+   <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" result="src"/>
+   <feMerge><feMergeNode in="tinta"/><feMergeNode in="src"/></feMerge>
+  </filter>
+  <filter id="tremor" x="-5%" y="-5%" width="110%" height="110%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="n"/>
+   <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="papel" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="fino"/>
+   <feColorMatrix in="fino" type="matrix" values="0 0 0 0 .48  0 0 0 0 .35  0 0 0 0 .2  .45 0 0 0 -.12" result="a"/>
+   <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="2" result="manchas"/>
+   <feColorMatrix in="manchas" type="matrix" values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .15  .35 0 0 0 -.12" result="b"/>
+   <feMerge><feMergeNode in="b"/><feMergeNode in="a"/></feMerge>
+  </filter>
+ </defs>
+</svg>
+<svg class="textura" aria-hidden="true"><rect width="100%" height="100%" filter="url(#papel)"/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="quadros"></defs></svg>
+
+<header class="band hero">
+ <div class="wrap">
+  <h1>O chá que criou o <span>p-valor</span>: storyboard</h1>
+  <p>Vinte e duas tomadas para 60 segundos exatos, abrindo em plano de detalhe. Cada quadro abaixo foi composto com os mesmos personagens, cenários e objetos da prancha aprovada, e mostra a primeira legenda da tomada na posição real.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="regua" id="regua" aria-label="Régua de tempo das tomadas"></div>
+  <div class="atos" id="atos"></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Grade de quadros</h2>
+  <div class="grade" id="grade"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Ficha técnica por tomada</h2>
+  <div class="fichas" id="fichas"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Verificações</h2>
+  <div class="ok" id="ok"></div>
+ </div>
+</section>
+
+<script>
+{
+const C={tinta:'#1B1714',papel:'#EFE2C4',sepia:'#7A4A2E',cha:'#C98A3D',verde:'#6E8B4E',ardosia:'#3F5468',amarelo:'#F4C543',vermelho:'#D8432E'};
+const K=C.tinta;
+const st=(w,c)=>`stroke="${c||K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const P=(d,f,w=5,x='')=>`<path d="${d}" fill="${f}" ${w?st(w):''} ${x}/>`;
+const L=(d,w=5,c,x='')=>`<path d="${d}" fill="none" ${st(w,c)} ${x}/>`;
+const E=(cx,cy,rx,ry,f,w=5,x='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" ${w?st(w):''} ${x}/>`;
+const R=(x,y,w,h,f,sw=5,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${sw?st(sw):''} ${ex}/>`;
+const T=(x,y,s,t,f,ex='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f||K}" ${ex}>${t}</text>`;
+const G=(t,inner,ex='')=>`<g transform="${t}" ${ex}>${inner}</g>`;
+const sombra=(w,k=1)=>P(`M${-w} 0 L${w} 0 L${w+200*k} ${50*k} L${-w+160*k} ${56*k} Z`,K,0,'opacity=".2"')+E(0,2,w*1.1,9,K,0,'opacity=".3"');
+
+const EXP={
+ neutro:{bl:[0,0],br:[0,0],e:'aberto',m:'neutro',o:[0,0]},
+ pensativo:{bl:[2,5],br:[-5,-3],e:'semi',m:'torto',o:[1,-1]},
+ cetico:{bl:[-1,6],br:[-12,-6],e:'semi',m:'torto',o:[-1,0]},
+ surpreso:{bl:[-14,-3],br:[-14,-3],e:'arregalado',m:'o',o:[0,0]},
+ satisfeito:{bl:[-6,-2],br:[-6,-2],e:'feliz',m:'sorriso',o:[0,0]},
+ confiante:{bl:[-10,-4],br:[0,4],e:'aberto',m:'smirk',o:[1,0]},
+ degustando:{bl:[-6,-4],br:[-6,-4],e:'fechado',m:'bico',o:[0,0]},
+ triunfante:{bl:[-10,-3],br:[-10,-3],e:'feliz',m:'riso',o:[0,0]},
+ duvida:{bl:[-6,-8],br:[-6,-8],e:'aberto',m:'triste',o:[1,-1]},
+ decidido:{bl:[2,6],br:[2,6],e:'aberto',m:'firme',o:[0,0]},
+ falando:{bl:[-4,0],br:[-4,0],e:'aberto',m:'o',o:[0,0]}
+};
+
+function olho(x,y,r,t,o,pele){
+ const px=x+o[0]*r*.35,py=y+o[1]*r*.35;
+ if(t==='fechado')return L(`M${x-r} ${y} Q${x} ${y+r*.8} ${x+r} ${y}`,4);
+ if(t==='feliz')return L(`M${x-r} ${y+r*.35} Q${x} ${y-r*.9} ${x+r} ${y+r*.35}`,4);
+ if(t==='arregalado')return E(x,y,r*1.05,r*1.3,C.papel,3.5)+E(px,py,r*.32,r*.4,K,0);
+ let s=E(x,y,r*.85,r*1.1,C.papel,3.5)+E(px,py+r*.1,r*.5,r*.68,K,0)+E(px-r*.16,py-r*.16,r*.15,r*.18,C.papel,0);
+ if(t==='semi')s+=P(`M${x-r*1.3} ${y-r*1.7} L${x+r*1.3} ${y-r*1.7} L${x+r*1.3} ${y-r*.2} L${x-r*1.3} ${y} Z`,pele,0)+L(`M${x-r*.95} ${y} L${x+r*.95} ${y-r*.2}`,4);
+ return s;
+}
+function sobr(x,y,s,w,v,th=6){const ix=x-s*w,ox=x+s*w,iy=y+v[0]+v[1],oy=y+v[0]-v[1]*.4;return L(`M${ox} ${oy} Q${x} ${Math.min(iy,oy)-5} ${ix} ${iy}`,th);}
+function boca(x,y,w,t,c){c=c||K;const h=w/2;
+ switch(t){
+  case 'torto':return L(`M${x-h} ${y+3} Q${x} ${y+2} ${x+h} ${y-5}`,5,c);
+  case 'sorriso':return L(`M${x-h} ${y-3} Q${x} ${y+w*.5} ${x+h} ${y-3}`,5,c);
+  case 'riso':return P(`M${x-h} ${y-4} Q${x} ${y+w*.9} ${x+h} ${y-4} Z`,K,4)+E(x,y+w*.25,w*.18,w*.1,C.vermelho,0);
+  case 'o':return E(x,y+2,w*.18,w*.26,K,0);
+  case 'bico':return E(x,y,w*.14,w*.12,c,3.5);
+  case 'triste':return L(`M${x-h} ${y+4} Q${x} ${y-6} ${x+h} ${y+4}`,5,c);
+  case 'smirk':return L(`M${x-h} ${y+1} Q${x-w*.1} ${y+5} ${x+h} ${y-7}`,5,c);
+  case 'firme':return L(`M${x-h} ${y} Q${x} ${y+3} ${x+h} ${y-1}`,6,c);
+  default:return L(`M${x-h} ${y} L${x+h} ${y+1}`,5,c);
+ }}
+const tonal=(d)=>P(d,K,0,'opacity=".22"');
+
+/* ---------- FISHER ---------- */
+function fisher(v='frente',ex='neutro',o={}){
+ const X=EXP[ex]||EXP.neutro,a=o.bracoE??4,b=o.bracoD??4,h=o.cabeca||0;let s='';
+ if(v==='frente'){
+  s+=P('M-44 -238 L-4 -238 L-8 -16 L-40 -16 Z',C.ardosia)+P('M4 -238 L44 -238 L40 -16 L8 -16 Z',C.ardosia);
+  s+=P('M-46 -20 L-6 -20 Q-2 -6 -4 0 L-54 0 Q-58 -12 -46 -20 Z',K,4)+P('M6 -20 L46 -20 Q58 -12 54 0 L4 0 Q2 -6 6 -20 Z',K,4);
+  s+=P('M-66 -412 Q-78 -320 -70 -214 L70 -214 Q78 -320 66 -412 Q0 -430 -66 -412 Z',C.ardosia);
+  s+=tonal('M30 -412 L66 -412 Q78 -320 70 -214 L44 -214 Q50 -320 30 -412 Z');
+  s+=P('M-26 -414 L0 -330 L26 -414 Z',C.sepia,4)+P('M-14 -418 L0 -382 L14 -418 Z',C.papel,4);
+  s+=P('M-5 -406 L5 -406 L8 -366 L0 -352 L-8 -366 Z',C.vermelho,3);
+  s+=L('M-30 -414 L-4 -324 L-8 -214 M30 -414 L4 -324',4)+E(-14,-296,4,4,K,0)+E(-14,-258,4,4,K,0)+L('M-58 -262 L-28 -264',3);
+  s+=G(`rotate(${a} -64 -400)`,P('M-64 -410 Q-96 -330 -92 -250 L-66 -246 Q-64 -320 -46 -384 Z',C.ardosia)+P('M-94 -254 L-64 -250 L-66 -236 L-94 -240 Z',C.papel,3)+E(-80,-224,14,15,C.papel,4));
+  s+=G(`rotate(${-b} 64 -400)`,P('M64 -410 Q96 -330 92 -250 L66 -246 Q64 -320 46 -384 Z',C.ardosia)+P('M94 -254 L64 -250 L66 -236 L94 -240 Z',C.papel,3)+E(80,-224,14,15,C.papel,4));
+  let hd=R(-12,-448,24,42,C.papel,4)+E(-48,-492,8,14,C.papel,4)+E(48,-492,8,14,C.papel,4);
+  hd+=P('M-40 -548 L40 -548 Q50 -510 46 -470 L26 -432 Q0 -424 -26 -432 L-46 -470 Q-50 -510 -40 -548 Z',C.papel);
+  hd+=tonal('M26 -432 L46 -470 Q50 -500 47 -520 Q38 -470 20 -436 Z');
+  hd+=P('M-48 -516 Q-54 -576 -8 -584 Q44 -588 52 -536 L49 -512 Q36 -548 2 -552 L-8 -538 Q-26 -548 -48 -516 Z',K,4);
+  hd+=E(-19,-500,16,16,C.papel,0)+E(19,-500,16,16,C.papel,0);
+  hd+=olho(-19,-500,8,X.e,X.o,C.papel)+olho(19,-500,8,X.e,X.o,C.papel);
+  hd+=E(-19,-500,16,16,'none',6)+E(19,-500,16,16,'none',6)+L('M-3 -503 Q0 -507 3 -503 M-35 -503 L-46 -498 M35 -503 L46 -498',4);
+  hd+=L('M-28 -508 Q-25 -512 -21 -513 M10 -508 Q13 -512 17 -513',2.5,'#ffffff','opacity=".8"');
+  hd+=sobr(-19,-526,-1,14,X.bl)+sobr(19,-526,1,14,X.br);
+  hd+=L('M-1 -484 L-7 -464 L4 -462',4)+boca(0,-446,24,X.m);
+  s+=G(`rotate(${h} 0 -432)`,hd);
+ }else{
+  s+=P('M-22 -238 L10 -238 L2 -16 L-26 -16 Z',C.ardosia)+tonal('M-22 -238 L10 -238 L2 -16 L-26 -16 Z');
+  s+=P('M-28 -20 L2 -20 Q28 -16 30 0 L-30 0 Z',K,4);
+  s+=P('M-6 -238 L28 -238 L24 -16 L-6 -16 Z',C.ardosia)+P('M-8 -20 L24 -20 Q52 -16 54 0 L-10 0 Z',K,4);
+  s+=P('M-36 -408 Q-48 -320 -38 -214 L40 -214 Q50 -320 34 -404 Q4 -420 -36 -408 Z',C.ardosia);
+  s+=tonal('M-36 -408 Q-48 -320 -38 -214 L-14 -214 Q-24 -320 -10 -410 Z');
+  s+=P('M18 -414 L36 -406 L30 -380 Z',C.papel,3)+P('M30 -398 L38 -394 L42 -352 L35 -348 Z',C.vermelho,3)+L('M32 -372 L44 -214',4);
+  let hd=P('M-10 -448 L14 -448 L18 -404 L-10 -404 Z',C.papel,4);
+  hd+=P('M-32 -540 Q-38 -500 -28 -462 L-6 -434 L22 -430 Q30 -438 32 -446 L40 -448 L38 -460 L44 -468 L62 -478 L46 -494 L42 -514 Q38 -552 2 -554 Q-22 -554 -32 -540 Z',C.papel);
+  hd+=P('M-38 -520 Q-40 -584 8 -584 Q48 -582 46 -536 Q24 -552 4 -544 L-4 -520 Q-12 -504 -22 -500 Q-34 -500 -38 -520 Z',K,4);
+  hd+=E(-6,-492,9,14,C.papel,4)+L('M-8 -498 Q-2 -492 -8 -484',3);
+  hd+=E(30,-500,15,15,C.papel,0)+olho(30,-500,8,X.e,X.o,C.papel)+E(30,-500,15,15,'none',6)+L('M15 -502 L0 -498',4);
+  hd+=sobr(30,-524,-1,12,X.br)+boca(33,-447,14,X.m);
+  if(o.cachimbo!==false)hd+=L('M38 -446 L68 -438',6)+P('M62 -448 L84 -448 L82 -420 Q73 -411 64 -420 Z',C.sepia,4)+E(73,-448,11,3,K,0);
+  s+=G(`rotate(${h} 4 -432)`,hd);
+  s+=G(`rotate(${-a} 0 -398)`,P('M-14 -404 Q-22 -320 -4 -252 L20 -258 Q10 -324 14 -398 Z',C.ardosia)+P('M-6 -256 L20 -262 L22 -246 L-2 -240 Z',C.papel,3)+E(10,-230,14,15,C.papel,4));
+ }
+ return (o.sombra===false?'':sombra(60))+`<g filter="url(#contorno)">${s}</g>`;
+}
+
+/* ---------- MURIEL BRISTOL ---------- */
+function bristol(v='frente',ex='neutro',o={}){
+ const X=EXP[ex]||EXP.neutro,a=o.bracoE??6,b=o.bracoD??6,h=o.cabeca||0;let s='';
+ const cilios=(x,y,sd)=>L(`M${x+sd*7} ${y-6} L${x+sd*13} ${y-11}`,3);
+ if(v==='frente'){
+  s+=R(-24,-172,14,158,C.ardosia,4)+R(10,-172,14,158,C.ardosia,4);
+  s+=P('M-30 -18 L-8 -18 Q-6 -4 -8 0 L-36 0 Q-38 -12 -30 -18 Z',K,4)+P('M8 -18 L30 -18 Q38 -12 36 0 L8 0 Q6 -4 8 -18 Z',K,4);
+  s+=P('M-56 -190 L56 -190 L62 -150 L-62 -150 Z',C.vermelho);
+  s+=P('M-56 -362 Q-70 -260 -68 -166 L68 -166 Q70 -260 56 -362 Q0 -378 -56 -362 Z',C.papel);
+  s+=tonal('M24 -362 L56 -362 Q70 -260 68 -166 L44 -166 Q48 -260 24 -362 Z');
+  s+=P('M-24 -364 L0 -322 L24 -364 Z',C.vermelho,4);
+  s+=L('M-30 -364 L-2 -306 L-4 -166 M30 -364 L4 -306',4)+E(14,-280,4,4,K,0)+E(14,-236,4,4,K,0)+L('M24 -240 L52 -242 L52 -212',3);
+  s+=L('M-42 -322 L-42 -296',5,C.ardosia)+L('M-54 -296 L-30 -296',3);
+  s+=G(`rotate(${a} -56 -352)`,P('M-56 -362 Q-88 -290 -86 -212 L-62 -208 Q-60 -280 -40 -336 Z',C.papel)+E(-74,-194,12,13,C.papel,4));
+  s+=G(`rotate(${-b} 56 -352)`,P('M56 -362 Q88 -290 86 -212 L62 -208 Q60 -280 40 -336 Z',C.papel)+E(74,-194,12,13,C.papel,4));
+  let hd=R(-10,-394,20,36,C.papel,4);
+  hd+=P('M-54 -452 Q-60 -516 0 -520 Q60 -516 54 -452 L56 -392 Q46 -386 36 -392 L36 -452 L-36 -452 L-36 -392 Q-46 -386 -56 -392 Z',C.sepia);
+  hd+=P('M-34 -482 L34 -482 Q42 -445 38 -415 L18 -382 Q0 -376 -18 -382 L-38 -415 Q-42 -445 -34 -482 Z',C.papel);
+  hd+=tonal('M18 -382 L38 -415 Q42 -440 40 -458 Q34 -420 14 -386 Z');
+  hd+=P('M-44 -458 Q-48 -506 0 -508 Q48 -506 44 -458 L-44 -458 Z',C.sepia)+L('M-20 -500 Q-10 -480 -14 -460 M10 -504 Q18 -484 14 -460',3,K,'opacity=".6"');
+  hd+=olho(-15,-434,8,X.e,X.o,C.papel)+olho(15,-434,8,X.e,X.o,C.papel)+cilios(-15,-434,-1)+cilios(15,-434,1);
+  hd+=sobr(-15,-450,-1,11,X.bl,5)+sobr(15,-450,1,11,X.br,5);
+  hd+=L('M-1 -426 L-5 -412 L3 -411',3.5)+boca(0,-398,18,X.m,C.vermelho);
+  s+=G(`rotate(${h} 0 -372)`,hd);
+ }else{
+  s+=R(-14,-172,14,158,C.ardosia,4)+tonal('M-14 -172 L0 -172 L0 -14 L-14 -14 Z')+P('M-18 -18 L0 -18 Q20 -10 22 0 L-20 0 Z',K,4);
+  s+=P('M-36 -190 L36 -190 L40 -150 L-38 -150 Z',C.vermelho);
+  s+=R(2,-172,14,158,C.ardosia,4)+P('M-2 -18 L16 -18 Q36 -10 38 0 L-4 0 Z',K,4);
+  s+=P('M-30 -362 Q-44 -260 -40 -166 L42 -166 Q46 -260 28 -362 Q0 -372 -30 -362 Z',C.papel);
+  s+=tonal('M-30 -362 Q-44 -260 -40 -166 L-18 -166 Q-24 -260 -10 -366 Z');
+  s+=P('M16 -366 L32 -358 L26 -332 Z',C.vermelho,3)+L('M26 -340 L40 -166',4);
+  let hd=P('M-8 -394 L12 -394 L14 -356 L-8 -356 Z',C.papel,4);
+  hd+=P('M-44 -394 Q-56 -470 -30 -500 Q0 -516 30 -500 Q44 -486 42 -462 L-8 -462 L-12 -394 Q-28 -388 -44 -394 Z',C.sepia);
+  hd+=P('M-24 -476 Q-32 -440 -22 -410 L-2 -384 L16 -382 Q22 -390 24 -396 L30 -398 L28 -410 L33 -418 L44 -428 L34 -442 L32 -458 Q28 -488 -2 -490 Q-18 -490 -24 -476 Z',C.papel);
+  hd+=P('M-28 -470 L-4 -464 L-6 -402 Q-18 -396 -30 -402 Z',C.sepia,4);
+  hd+=P('M-12 -472 Q-10 -508 14 -508 Q42 -504 42 -462 L-12 -462 Z',C.sepia,4);
+  hd+=olho(22,-438,7,X.e,X.o,C.papel)+cilios(22,-438,1)+sobr(22,-454,-1,10,X.br,5)+boca(27,-404,12,X.m,C.vermelho);
+  s+=G(`rotate(${h} 2 -372)`,hd);
+  s+=G(`rotate(${-a} -2 -352)`,P('M-14 -358 Q-22 -280 -6 -212 L16 -216 Q8 -286 12 -352 Z',C.papel)+E(6,-198,12,13,C.papel,4));
+ }
+ return (o.sombra===false?'':sombra(52))+`<g filter="url(#contorno)">${s}</g>`;
+}
+
+/* ---------- GESTOR ---------- */
+function tabletMao(x,y){return R(x-38,y-58,76,104,C.amarelo,5,'rx="8"')+R(x-30,y-50,60,82,K,0,'rx="3"')+R(x-22,y-8,10,28,C.papel,0)+R(x-6,y-24,10,44,C.papel,0)+R(x+10,y-14,10,34,C.papel,0)+L(`M${x-26} ${y-30} L${x+26} ${y-30}`,3,C.vermelho);}
+function gestor(v='frente',ex='neutro',o={}){
+ const X=EXP[ex]||EXP.neutro,a=o.bracoE??4,b=o.bracoD??4,h=o.cabeca||0;let s='';
+ if(v==='frente'){
+  s+=P('M-42 -242 L-4 -242 L-8 -16 L-38 -16 Z',K,4)+P('M4 -242 L42 -242 L38 -16 L8 -16 Z',K,4)+L('M-22 -230 L-22 -30 M22 -230 L22 -30',3,C.ardosia);
+  s+=P('M-44 -20 L-6 -20 Q-2 -6 -4 0 L-54 0 Q-58 -12 -44 -20 Z',C.sepia,4)+P('M6 -20 L44 -20 Q58 -12 54 0 L4 0 Q2 -6 6 -20 Z',C.sepia,4);
+  s+=P('M-80 -424 Q-88 -320 -78 -224 L78 -224 Q88 -320 80 -424 Q0 -444 -80 -424 Z',K);
+  s+=P('M-24 -426 L0 -352 L24 -426 Z',C.papel,4)+L('M-14 -426 L-4 -404 M14 -426 L4 -404',3);
+  s+=L('M-34 -424 L-4 -340 L-6 -224 M34 -424 L4 -340 M-62 -280 L-30 -282',4,C.ardosia)+E(-12,-300,4,4,C.ardosia,0);
+  s+=G(`rotate(${a} -78 -412)`,P('M-80 -424 Q-100 -330 -96 -250 L-72 -246 Q-72 -330 -60 -400 Z',K)+P('M-98 -254 L-70 -250 L-72 -238 L-98 -242 Z',C.papel,3)+E(-84,-226,14,15,C.papel,4));
+  s+=G(`rotate(${-b} 78 -412)`,P('M80 -424 Q100 -330 96 -250 L72 -246 Q72 -330 60 -400 Z',K)+P('M98 -254 L70 -250 L72 -238 L98 -242 Z',C.papel,3)+(o.tablet!==false?tabletMao(96,-196):'')+E(84,-226,14,15,C.papel,4));
+  let hd=R(-14,-470,28,48,C.papel,4)+E(-48,-512,8,14,C.papel,4)+E(48,-512,8,14,C.papel,4);
+  hd+=P('M-44 -566 L44 -566 L48 -494 L32 -458 Q0 -452 -32 -458 L-48 -494 Z',C.papel);
+  hd+=tonal('M32 -458 L48 -494 L47 -530 Q40 -490 26 -460 Z');
+  hd+=P('M-50 -540 Q-54 -602 -4 -604 Q52 -602 50 -540 L46 -552 Q30 -568 8 -562 L-12 -572 Q-30 -568 -46 -550 Z',K,4);
+  hd+=olho(-18,-514,8.5,X.e,X.o,C.papel)+olho(18,-514,8.5,X.e,X.o,C.papel);
+  hd+=sobr(-18,-536,-1,13,X.bl,7)+sobr(18,-536,1,13,X.br,7);
+  hd+=L('M0 -506 L-6 -486 L6 -484',4)+boca(0,-470,28,X.m);
+  s+=G(`rotate(${h} 0 -446)`,hd);
+ }else{
+  s+=P('M-20 -242 L12 -242 L4 -16 L-24 -16 Z',K,4)+P('M-26 -20 L4 -20 Q30 -16 32 0 L-28 0 Z',C.sepia,4);
+  s+=P('M-4 -242 L30 -242 L26 -16 L-4 -16 Z',K,4)+P('M-6 -20 L26 -20 Q54 -16 56 0 L-8 0 Z',C.sepia,4);
+  s+=P('M-42 -424 Q-54 -320 -44 -224 L46 -224 Q54 -320 38 -424 Q0 -440 -42 -424 Z',K);
+  s+=P('M22 -430 L40 -420 L34 -396 Z',C.papel,3)+L('M36 -400 L46 -226',3,C.ardosia);
+  let hd=P('M-12 -470 L14 -470 L18 -420 L-12 -420 Z',C.papel,4);
+  hd+=P('M-36 -560 Q-42 -510 -32 -472 L-8 -452 L26 -450 Q34 -458 36 -466 L42 -468 L40 -480 L46 -488 L58 -496 L46 -510 L44 -530 Q40 -566 0 -568 Q-26 -568 -36 -560 Z',C.papel);
+  hd+=P('M-42 -530 Q-46 -604 6 -604 Q52 -600 48 -548 Q28 -562 8 -556 L-6 -530 Q-20 -518 -42 -530 Z',K,4);
+  hd+=E(-8,-510,9,14,C.papel,4)+olho(30,-514,8,X.e,X.o,C.papel)+sobr(30,-536,-1,12,X.br,7)+boca(36,-470,16,X.m);
+  s+=G(`rotate(${h} 2 -446)`,hd);
+  s+=G(`rotate(${-a} 0 -414)`,P('M-16 -420 Q-24 -330 -6 -258 L18 -262 Q10 -334 16 -414 Z',K)+P('M-8 -262 L18 -266 L20 -252 L-4 -246 Z',C.papel,3)+(o.tablet!==false?tabletMao(24,-210):'')+E(8,-236,14,15,C.papel,4));
+ }
+ return (o.sombra===false?'':sombra(62))+`<g filter="url(#contorno)">${s}</g>`;
+}
+
+/* ---------- OBJETOS ---------- */
+const objSombra=(w)=>P(`M${-w} 0 L${w} 0 L${w+90} 24 L${-w+70} 28 Z`,K,0,'opacity=".2"');
+function xicara(o={}){
+ const cha=o.leite?'#D9AE72':C.cha;
+ let s=E(0,-4,58,13,C.papel)+P('M-38 -66 L38 -66 Q36 -16 18 -10 L-18 -10 Q-36 -16 -38 -66 Z',C.papel);
+ s+=tonal('M14 -66 L38 -66 Q36 -16 18 -10 L8 -10 Q26 -24 14 -66 Z')+L('M36 -54 Q62 -52 56 -32 Q50 -20 30 -24',7)+E(0,-66,38,9,cha,4)+L('M-37 -50 Q0 -42 37 -50',4,C.ardosia);
+ if(o.vapor!==false)s+=L('M-8 -84 Q-18 -102 -6 -118 Q4 -134 -6 -152 M14 -86 Q6 -100 16 -114',4,K,'opacity=".45"');
+ if(o.num)s+=R(-16,-50,32,26,C.papel,3)+T(0,-30,22,o.num,K,'text-anchor="middle" font-weight="800" font-family="Georgia,serif"');
+ return objSombra(52)+`<g filter="url(#contorno)">${s}</g>`;
+}
+function leiteira(){
+ let s=P('M-34 -102 L24 -102 L46 -120 L40 -96 Q44 -40 34 -8 L-34 -8 Q-44 -50 -34 -102 Z',C.papel);
+ s+=tonal('M14 -102 L24 -102 L40 -96 Q44 -40 34 -8 L20 -8 Q30 -50 14 -102 Z')+L('M-34 -88 Q-64 -82 -58 -52 Q-54 -34 -36 -36',8)+E(-4,-102,30,7,'#F7F0DF',4)+L('M-40 -62 Q0 -56 40 -62',5,C.ardosia);
+ return objSombra(40)+`<g filter="url(#contorno)">${s}</g>`;
+}
+function bule(){
+ let s=P('M58 -60 Q96 -70 104 -114 L116 -110 Q106 -56 62 -34 Z',C.sepia)+L('M-62 -94 Q-112 -84 -98 -42 Q-90 -22 -66 -32',11);
+ s+=E(0,-60,72,56,C.sepia)+tonal('M30 -110 Q80 -90 70 -40 Q50 -6 10 -4 Q60 -40 30 -110 Z')+E(0,-112,32,10,C.sepia,4)+E(0,-126,10,8,C.sepia,4)+E(0,-8,42,8,C.sepia,4);
+ s+=L('M-44 -84 Q-34 -100 -14 -104',6,C.papel,'opacity=".7"');
+ return objSombra(70)+`<g filter="url(#contorno)">${s}</g>`;
+}
+function bandeja(){
+ let s=objSombra(250)+`<g filter="url(#contorno)">${E(0,-20,260,64,C.sepia)}${E(0,-26,236,52,C.cha,3)}</g>`;
+ const pos=[[-165,-44],[-55,-44],[55,-44],[165,-44],[-190,8],[-65,8],[65,8],[190,8]];
+ pos.forEach((p,i)=>{s+=G(`translate(${p[0]} ${p[1]}) scale(.62)`,xicara({vapor:false,num:i+1,leite:[0,3,4,7].includes(i)}));});
+ return s;
+}
+function livro(){
+ let s=P('M-86 -230 L86 -230 L86 0 L-86 0 Z',C.ardosia)+P('M-86 -230 L-70 -230 L-70 0 L-86 0 Z',K,4)+R(-54,-206,124,140,'none',3,`stroke="${C.cha}"`);
+ const f='font-family="Georgia,serif" font-weight="800" text-anchor="middle"';
+ s+=T(8,-176,15,'STATISTICAL',C.papel,f)+T(8,-156,15,'METHODS FOR',C.papel,f)+T(8,-136,15,'RESEARCH',C.papel,f)+T(8,-116,15,'WORKERS',C.papel,f)+T(8,-86,12,'R. A. FISHER',C.cha,f)+T(8,-30,22,'1925',C.amarelo,f);
+ return objSombra(86)+`<g filter="url(#tremor)">${s}</g>`;
+}
+function calculadora(){
+ let s=P('M-140 -100 L120 -100 L140 0 L-150 0 Z',C.ardosia)+tonal('M60 -100 L120 -100 L140 0 L80 0 Z')+P('M-130 -100 L110 -100 L100 -130 L-120 -130 Z',C.ardosia,5);
+ for(let i=0;i<8;i++){const x=-112+i*28;s+=R(x,-80,20,26,C.papel,3)+T(x+10,-60,18,'01407000'[i],K,'text-anchor="middle" font-family="Georgia,serif" font-weight="700"');}
+ for(let i=0;i<8;i++)s+=E(-102+i*28,-30,8,8,C.cha,3);
+ s+=L('M130 -60 L176 -112',9)+E(180,-118,13,13,C.cha,4);
+ return objSombra(140)+`<g filter="url(#contorno)">${s}</g>`;
+}
+function caderno(){
+ let s=P('M-120 -260 L120 -250 L114 0 L-126 -6 Z',C.papel);
+ for(let i=0;i<9;i++)s+=L(`M-110 ${-222+i*26} L108 ${-214+i*26}`,2,C.ardosia,'opacity=".35"');
+ const f='font-family="Georgia,serif" font-style="italic" font-weight="700"';
+ s+=T(-100,-200,24,'8 xícaras, 4 + 4',K,f)+T(-100,-148,28,'C(8,4) = 70',K,f)+T(-100,-90,30,'1/70 ≈ 0,014',C.vermelho,f);
+ s+=E(-12,-100,104,30,'none',4,`stroke="${C.vermelho}" transform="rotate(-3 -12 -100)"`);
+ return objSombra(120)+`<g filter="url(#tremor)">${s}</g>`;
+}
+function tabela(o={}){
+ let s=P('M-130 -180 L130 -180 L130 0 L-130 0 Z',C.papel)+L('M-130 -136 L130 -136 M0 -136 L0 0',3);
+ const f='font-family="Georgia,serif" font-weight="800" text-anchor="middle"';
+ s+=T(-65,-148,24,'P',K,f)+T(65,-148,24,'x',K,f)+T(-65,-100,22,'0,10',K,f)+T(65,-100,22,'1,645',K,f)+T(-65,-60,26,'0,05',C.vermelho,f)+T(65,-60,26,'1,96',C.vermelho,f)+T(-65,-20,22,'0,01',K,f)+T(65,-20,22,'2,576',K,f);
+ if(o.carimbo!==false)s+=G('rotate(-8 0 -222)',R(-104,-250,208,50,C.papel,5,`stroke="${C.vermelho}"`)+T(0,-214,28,'CONVENIENTE',C.vermelho,f));
+ return objSombra(130)+`<g filter="url(#tremor)">${s}</g>`;
+}
+function telaP(){
+ let s=R(-150,-230,300,210,C.amarelo,6,'rx="16"')+R(-132,-212,264,174,K,0,'rx="6"');
+ [[-110,40],[-70,62],[-30,28],[10,80],[50,56],[90,92]].forEach(([x,h])=>s+=R(x,-48-h,26,h,C.papel,0));
+ s+=L('M-124 -112 L124 -112',5,C.vermelho,'stroke-dasharray="14 10"')+T(0,-166,30,'p = 0,05',C.amarelo,'text-anchor="middle" font-weight="900" font-family="Arial Black,Arial,sans-serif"');
+ return objSombra(150)+`<g filter="url(#contorno)">${s}</g>`;
+}
+function cachimbo(){
+ const s=L('M-110 -40 Q-40 -30 10 -46',12)+L('M-110 -40 Q-40 -30 10 -46',5,C.sepia)+P('M0 -70 L56 -70 L52 -14 Q30 6 8 -14 Z',C.sepia)+E(28,-70,28,7,K,0)+L('M20 -96 Q10 -116 24 -132 Q36 -148 26 -166',4,K,'opacity=".45"');
+ return objSombra(60)+`<g filter="url(#contorno)">${s}</g>`;
+}
+
+/* ---------- CENÁRIOS (1080 × 1920) ---------- */
+const texturaQuadro='<rect width="1080" height="1920" filter="url(#papel)" style="mix-blend-mode:multiply"/>';
+function salaCha(){
+ let s=R(0,0,1080,1920,C.cha,0);
+ for(let x=0;x<1080;x+=72)s+=R(x,0,30,1180,C.sepia,0,'opacity=".13"');
+ s+=R(0,1170,1080,380,C.sepia,0)+tonal('M0 1194 L1080 1194 L1080 1550 L0 1550 Z');
+ for(let i=0;i<4;i++)s+=R(40+i*256,1230,220,270,'none',5);
+ s+=R(-10,1160,1100,30,C.sepia,6);
+ s+=R(0,1550,1080,380,C.sepia,0)+tonal('M0 1550 L1080 1550 L1080 1920 L0 1920 Z');
+ for(let i=0;i<9;i++)s+=L(`M${i*140-60} 1550 L${i*180-220} 1920`,3,K,'opacity=".5"');
+ s+=P('M282 1550 L738 1550 L1000 1920 L440 1920 Z',C.papel,0,'opacity=".16"');
+ s+=`<g filter="url(#contorno)">${R(250,300,520,830,C.sepia,0)}${R(282,332,456,766,C.papel,0)}`;
+ s+=P('M282 860 Q420 800 560 840 Q660 820 738 850 L738 1098 L282 1098 Z',C.verde,0)+P('M282 960 L738 930 L738 1098 L282 1098 Z',C.cha,0,'opacity=".6"');
+ s+=P('M600 860 L600 780 L630 750 L660 780 L690 750 L720 780 L720 860 Z',C.sepia,3)+R(642,800,14,18,C.papel,0)+R(684,800,14,18,C.papel,0);
+ s+=E(380,470,46,46,C.amarelo,0,'opacity=".9"')+R(496,332,28,766,C.sepia,0)+R(282,700,456,22,C.sepia,0)+R(282,930,456,22,C.sepia,0)+'</g>';
+ s+=`<g filter="url(#contorno)">${P('M200 260 Q250 700 200 1160 L290 1160 Q260 700 300 260 Z',C.ardosia)}${P('M880 260 Q830 700 880 1160 L790 1160 Q820 700 780 260 Z',C.ardosia)}${R(170,236,740,30,C.sepia,0,'rx="10"')}</g>`;
+ s+=L('M540 0 L540 130',5)+E(540,232,190,44,C.amarelo,0,'opacity=".22"')+`<g filter="url(#contorno)">${P('M470 130 L610 130 L652 214 L428 214 Z',C.ardosia)}</g>`;
+ s+=P('M200 1420 L880 1420 L1160 1600 L520 1620 Z',K,0,'opacity=".2"');
+ s+=`<g filter="url(#contorno)">${R(330,1430,28,250,C.sepia,0)}${R(722,1430,28,250,C.sepia,0)}${P('M150 1400 Q140 1470 170 1520 L910 1520 Q940 1470 930 1400 Z',C.papel,0)}${E(540,1400,392,68,C.papel,0)}</g>`;
+ s+=L('M190 1440 Q540 1500 890 1440',4,C.ardosia,'opacity=".6"');
+ s+=G('translate(370 1410)',bule())+G('translate(560 1404) scale(.9)',leiteira())+G('translate(730 1414)',xicara());
+ return s+texturaQuadro;
+}
+function campo(){
+ let s=R(0,0,1080,1920,C.papel,0);
+ s+=`<g filter="url(#contorno)">${E(240,300,112,112,C.amarelo,0)}</g>`;
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=L(`M${240+Math.cos(a)*140} ${300+Math.sin(a)*140} L${240+Math.cos(a)*190} ${300+Math.sin(a)*190}`,8,C.cha);}
+ s+=`<g filter="url(#contorno)">${P('M600 260 Q620 200 690 210 Q720 160 790 190 Q860 170 880 230 Q930 240 920 280 L600 280 Z',C.papel,0)}</g>`;
+ s+=`<g filter="url(#contorno)">`;
+ [[60,880,90],[170,870,70],[930,860,100],[1040,880,70],[480,890,60]].forEach(([x,y,r])=>s+=E(x,y,r,r*.9,C.ardosia,0));
+ s+=P('M600 900 L600 760 L640 710 L680 760 L720 700 L760 760 L800 710 L840 760 L840 900 Z',C.sepia,0)+R(650,640,22,90,C.sepia,0)+R(790,650,22,80,C.sepia,0);
+ for(let i=0;i<4;i++)s+=R(616+i*56,790,24,34,C.papel,0);
+ s+='</g>';
+ const cores=[C.verde,C.cha,C.verde,C.cha,C.verde,C.cha,C.verde,C.cha,C.verde];
+ for(let i=0;i<9;i++){const b0=-700+i*276,b1=b0+276,t0=120+i*93,t1=t0+93;s+=P(`M${t0} 920 L${t1} 920 L${b1} 1920 L${b0} 1920 Z`,cores[i],0);if(i%3===1)s+=tonal(`M${t0} 920 L${t1} 920 L${b1} 1920 L${b0} 1920 Z`);}
+ for(let i=0;i<=9;i++){const b=-700+i*276,t=120+i*93;s+=L(`M${t} 920 L${b} 1920`,10,C.papel);}
+ s+=R(0,900,1080,22,C.verde,0)+L('M0 920 L1080 920',5);
+ let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ for(let i=0;i<46;i++){const x=rnd()*1120-20,y=1700+rnd()*240,h=120+rnd()*120,lean=rnd()*30-10;
+  s+=L(`M${x} ${y} L${x+h*.9} ${y+h*.22}`,8,K,'opacity=".15"');
+  s+=L(`M${x} ${y} Q${x+lean} ${y-h*.6} ${x+lean*1.4} ${y-h}`,4)+E(x+lean*1.4,y-h-14,9,22,C.cha,3,`transform="rotate(${lean} ${x+lean*1.4} ${y-h-14})"`);}
+ s+=P('M806 1610 L822 1610 L1060 1690 L1040 1700 Z',K,0,'opacity=".25"');
+ s+=`<g filter="url(#contorno)">${R(800,1360,20,250,C.sepia,0)}${R(712,1290,196,100,C.papel,0)}</g>`+T(810,1352,34,'PARCELA 7',K,'text-anchor="middle" font-weight="900" font-family="Georgia,serif"');
+ return s+texturaQuadro;
+}
+function reuniao(){
+ let s=R(0,0,1080,1920,C.ardosia,0);
+ for(let x=90;x<1080;x+=180)s+=L(`M${x} 0 L${x} 1480`,4,K,'opacity=".22"');
+ s+=P('M0 0 L420 0 L120 1480 L0 1480 Z',C.papel,0,'opacity=".08"');
+ s+=`<g filter="url(#contorno)">${R(110,250,860,540,K,0)}${R(140,280,800,480,'#2A2622',0)}</g>`;
+ [[200,140],[300,190],[400,110],[500,250],[600,180],[700,300],[800,220]].forEach(([x,h])=>s+=R(x,700-h,64,h,C.papel,0,'opacity=".9"'));
+ s+=L('M170 480 L910 480',7,C.vermelho,'stroke-dasharray="26 16"')+T(170,360,64,'p = 0,05',C.amarelo,'text-anchor="start" font-weight="900" font-family="Arial Black,Arial,sans-serif"');
+ s+=R(0,1480,1080,440,K,0)+L('M0 1560 L1080 1560 M0 1700 L1080 1700',3,C.ardosia,'opacity=".7"');
+ s+=`<g filter="url(#contorno)">`;
+ [180,540,900].forEach(x=>s+=P(`M${x-90} 1500 L${x-80} 1290 Q${x} 1270 ${x+80} 1290 L${x+90} 1500 Z`,'#2A2622',0));
+ s+=P('M40 1440 L1040 1440 L1080 1640 L0 1640 Z',C.sepia,0)+R(0,1636,1080,44,C.sepia,0)+'</g>';
+ s+=tonal('M0 1680 L1080 1680 L1080 1760 L0 1760 Z');
+ s+=G('rotate(-6 300 1530)',R(220,1490,170,110,C.papel,4))+G('rotate(4 420 1540)',R(340,1500,170,110,C.papel,4))+L('M250 1520 L360 1514 M250 1544 L340 1540 M370 1532 L480 1538',3,C.ardosia);
+ s+=G('translate(800 1570) scale(.9)',xicara());
+ return s+texturaQuadro;
+}
+
+
+const SHOTS=[
+{n:1,t0:0,t1:2.5,ato:'Gancho',trecho:'Uma cientista recusa uma xícara de chá.',cenario:'Mesa da sala de chá, toalha creme, luz da janela pela esquerda.',pers:'Muriel Bristol (só a mão e a manga do jaleco).',plano:'Plano de detalhe',camera:'Aproximação gradual',mov:'A mão empurra o pires; a xícara desliza e o vapor se desfaz.',emo:'Recusa firme',leg:[[0,1.2,'Uma cientista recusa'],[1.2,2.5,'uma xícara de chá.']],som:'Tilintar de porcelana',trans:'Corte seco'},
+{n:2,t0:2.5,t1:5.6,ato:'Gancho',trecho:'E isso vai mudar a forma como o mundo toma decisões.',cenario:'Sala de chá, parede listrada e janela desfocada ao fundo.',pers:'Muriel Bristol',plano:'Primeiro plano',camera:'Estática com leve aproximação',mov:'Cabeça gira em direção à câmera, sobrancelha sobe, piscada.',emo:'Confiança',leg:[[2.5,3.6,'E isso vai mudar'],[3.6,4.5,'como o mundo'],[4.5,5.6,'toma decisões.']],som:'Nota grave de suspense',trans:'Chicote lateral'},
+{n:3,t0:5.6,t1:8.6,ato:'Contexto',trecho:'Inglaterra, anos 1920. Na estação agrícola de Rothamsted,',cenario:'Campo de Broadbalk com a casa de tijolos no horizonte.',pers:'Nenhum',plano:'Plano aberto',camera:'Movimento vertical do sol até as parcelas',mov:'Trigo balança, nuvem atravessa o céu.',emo:'Calma pastoral',leg:[[5.6,6.9,'Inglaterra, anos 1920.'],[6.9,7.8,'Na estação agrícola'],[7.8,8.6,'de Rothamsted,']],som:'Vento e pássaro',trans:'Fusão'},
+{n:4,t0:8.6,t1:10.8,ato:'Contexto',trecho:'o estatístico Ronald Fisher',cenario:'Trilha entre as parcelas de trigo.',pers:'Ronald Fisher',plano:'Plano médio',camera:'Deslocamento lateral acompanhando',mov:'Fisher caminha de perfil, fumaça do cachimbo.',emo:'Concentração',leg:[[8.6,9.6,'o estatístico'],[9.6,10.8,'Ronald Fisher']],som:'Passos na terra',trans:'Corte seco'},
+{n:5,t0:10.8,t1:13,ato:'Contexto',trecho:'analisa décadas de colheitas.',cenario:'Mesa de trabalho com a calculadora mecânica.',pers:'Ronald Fisher (mão na manivela)',plano:'Plano de detalhe',camera:'Aproximação gradual',mov:'Manivela gira, dígitos rolam.',emo:'Trabalho metódico',leg:[[10.8,11.9,'analisa décadas'],[11.9,13,'de colheitas.']],som:'Catraca mecânica',trans:'Corte seco'},
+{n:6,t0:13,t1:16.3,ato:'Motivação',trecho:'Ele procura um jeito de separar efeito real de pura sorte.',cenario:'Campo, duas parcelas lado a lado ao fundo.',pers:'Ronald Fisher',plano:'Primeiro plano',camera:'Aproximação gradual',mov:'Olhos vão de uma parcela à outra.',emo:'Dúvida pensativa',leg:[[13,14.1,'Ele procura um jeito'],[14.1,15.3,'de separar efeito real'],[15.3,16.3,'de pura sorte.']],som:'Tique-taque',trans:'Corte seco'},
+{n:7,t0:16.3,t1:18.4,ato:'Conflito',trecho:'A bióloga Muriel Bristol garante',cenario:'Sala de chá, mesa ao centro.',pers:'Ronald Fisher e Muriel Bristol',plano:'Plano médio',camera:'Estática',mov:'Fisher estende a xícara; Bristol ergue a mão aberta.',emo:'Gentileza contra firmeza',leg:[[16.3,17,'A bióloga'],[17,18.4,'Muriel Bristol garante']],som:'Porcelana no pires',trans:'Corte seco'},
+{n:8,t0:18.4,t1:20.3,ato:'Conflito',trecho:'que sente, só pelo gosto,',cenario:'Sala de chá, fundo em chá.',pers:'Muriel Bristol',plano:'Primeiro plano',camera:'Aproximação gradual',mov:'Dedo indicador sobe, olhar de lado.',emo:'Convicção',leg:[[18.4,19.2,'que sente,'],[19.2,20.3,'só pelo gosto,']],som:'Toque de sino curto',trans:'Corte seco'},
+{n:9,t0:20.3,t1:22.5,ato:'Conflito',trecho:'se o leite foi servido antes do chá.',cenario:'Mesa da sala de chá.',pers:'Nenhum (mão fora de quadro)',plano:'Plano de detalhe',camera:'Movimento vertical seguindo o jato',mov:'Leite cai da leiteira na xícara vazia.',emo:'Curiosidade',leg:[[20.3,21.5,'se o leite foi servido'],[21.5,22.5,'antes do chá.']],som:'Líquido sendo servido',trans:'Corte seco'},
+{n:10,t0:22.5,t1:24.3,ato:'Desenvolvimento',trecho:'Fisher aceita o desafio.',cenario:'Sala de chá.',pers:'Ronald Fisher',plano:'Primeiro plano',camera:'Aproximação rápida',mov:'Sobrancelha direita sobe, sorriso torto.',emo:'Ceticismo divertido',leg:[[22.5,23.4,'Fisher aceita'],[23.4,24.3,'o desafio.']],som:'Bloco de madeira',trans:'Chicote lateral'},
+{n:11,t0:24.3,t1:27.6,ato:'Desenvolvimento',trecho:'Prepara oito xícaras, quatro de cada jeito, em ordem sorteada.',cenario:'Bandeja vista de cima sobre a toalha.',pers:'Nenhum',plano:'Plano de detalhe zenital',camera:'Estática',mov:'As oito xícaras trocam de lugar.',emo:'Método',leg:[[24.3,25.4,'Prepara oito xícaras,'],[25.4,26.5,'quatro de cada jeito,'],[26.5,27.6,'em ordem sorteada.']],som:'Porcelana deslizando',trans:'Corte seco'},
+{n:12,t0:27.6,t1:29.4,ato:'Desenvolvimento',trecho:'Ela acerta',cenario:'Sala de chá.',pers:'Muriel Bristol',plano:'Primeiro plano',camera:'Aproximação gradual',mov:'Xícara sobe aos lábios, olhos fechados, vapor.',emo:'Concentração sensorial',leg:[[27.6,29.4,'Ela acerta']],som:'Gole',trans:'Corte seco'},
+{n:13,t0:29.4,t1:31,ato:'Desenvolvimento',trecho:'todas.',cenario:'Sala de chá, bandeja na mesa.',pers:'Ronald Fisher e Muriel Bristol',plano:'Plano médio',camera:'Estática com tremor no impacto',mov:'Oito marcas amarelas surgem sobre as xícaras.',emo:'Triunfo e espanto',leg:[[29.4,31,'todas.']],som:'Oito toques e um sino',trans:'Corte seco'},
+{n:14,t0:31,t1:34.4,ato:'Desenvolvimento',trecho:'A chance de acertar no chute era de 1 em 70.',cenario:'Caderno de Fisher sobre a mesa.',pers:'Ronald Fisher (mão com lápis)',plano:'Plano de detalhe',camera:'Movimento vertical descendo pela página',mov:'O lápis escreve C(8,4) = 70 e circula 1/70.',emo:'Cálculo',leg:[[31,32.1,'A chance de acertar'],[32.1,32.9,'no chute'],[32.9,34.4,'era de 1 em 70.']],som:'Lápis no papel',trans:'Corte seco'},
+{n:15,t0:34.4,t1:37,ato:'Desenvolvimento',trecho:'Dessa pergunta nasce a lógica do p-valor:',cenario:'Sala de chá escurecida.',pers:'Ronald Fisher',plano:'Primeiro plano',camera:'Afastamento',mov:'Um p amarelo acende acima da cabeça.',emo:'Descoberta',leg:[[34.4,35.6,'Dessa pergunta nasce'],[35.6,37,'a lógica do p-valor:']],som:'Sino brilhante',trans:'Fusão'},
+{n:16,t0:37,t1:40.4,ato:'Desenvolvimento',trecho:'quão raro seria o resultado se tudo fosse acaso.',cenario:'Fundo de papel com setenta xícaras em grade.',pers:'Nenhum',plano:'Plano aberto',camera:'Afastamento revelando a grade',mov:'Uma única xícara amarela pulsa entre setenta.',emo:'Raridade',leg:[[37,38.1,'quão raro seria'],[38.1,39,'o resultado'],[39,40.4,'se tudo fosse acaso.']],som:'Pizzicato',trans:'Corte seco'},
+{n:17,t0:40.4,t1:43.4,ato:'Reviravolta',trecho:'Em 1925, Fisher sugere 5% como limite.',cenario:'Livro de 1925 aberto sobre a mesa.',pers:'Nenhum',plano:'Plano de detalhe',camera:'Aproximação até a linha do 0,05',mov:'Página vira; linha 0,05 se destaca em vermelho.',emo:'Autoridade',leg:[[40.4,41.2,'Em 1925,'],[41.2,42.2,'Fisher sugere'],[42.2,43.4,'5% como limite.']],som:'Página virando',trans:'Corte seco'},
+{n:18,t0:43.4,t1:45.8,ato:'Reviravolta',trecho:'Por um motivo simples: era conveniente.',cenario:'Tabela de valores sobre a mesa.',pers:'Nenhum',plano:'Plano de detalhe',camera:'Estática com tremor no impacto',mov:'O carimbo CONVENIENTE desce sobre a tabela.',emo:'Ironia',leg:[[43.4,44.6,'Por um motivo simples:'],[44.6,45.8,'era conveniente.']],som:'Batida de carimbo',trans:'Corte seco'},
+{n:19,t0:45.8,t1:49.6,ato:'Reviravolta',trecho:'Anos depois, ele mesmo defendeu limites ajustados a cada situação.',cenario:'Sala de chá, painel com mostrador de limites.',pers:'Ronald Fisher',plano:'Plano médio',camera:'Deslocamento lateral',mov:'Fisher gira o ponteiro entre 0,01, 0,05 e 0,10.',emo:'Revisão madura',leg:[[45.8,46.6,'Anos depois,'],[46.6,47.7,'ele mesmo defendeu'],[47.7,48.7,'limites ajustados'],[48.7,49.6,'a cada situação.']],som:'Cliques de mostrador',trans:'Fusão para o presente'},
+{n:20,t0:49.6,t1:53,ato:'Desfecho',trecho:'Em 2016, a Associação Americana de Estatística alertou:',cenario:'Sala de reunião atual com a tela de barras.',pers:'Nenhum',plano:'Plano aberto',camera:'Movimento vertical da tela até a mesa',mov:'A linha vermelha do 0,05 pisca.',emo:'Alerta',leg:[[49.6,50.3,'Em 2016,'],[50.3,51.6,'a Associação Americana'],[51.6,53,'de Estatística alertou:']],som:'Alerta suave',trans:'Corte seco'},
+{n:21,t0:53,t1:56.4,ato:'Desfecho',trecho:'nenhuma decisão deve se apoiar só no p-valor.',cenario:'Sala de reunião.',pers:'O gestor',plano:'Primeiro plano',camera:'Aproximação gradual',mov:'Olhos descem ao tablet e voltam para a câmera.',emo:'Dúvida',leg:[[53,54.1,'nenhuma decisão'],[54.1,55.1,'deve se apoiar'],[55.1,56.4,'só no p-valor.']],som:'Tique-taque',trans:'Corte seco'},
+{n:22,t0:56.4,t1:60,ato:'Desfecho',trecho:'O número informa. Quem decide é o gestor.',cenario:'Sala de reunião, xícara de chá na mesa.',pers:'O gestor',plano:'Plano médio',camera:'Afastamento e congelamento',mov:'O gestor baixa o tablet e encara a câmera; vapor sobe da xícara.',emo:'Decisão',leg:[[56.4,57.6,'O número informa.'],[57.6,58.5,'Quem decide'],[58.5,60,'é o gestor.']],som:'Batida final e tilintar',trans:'Último quadro congelado'}
+];
+
+/* Composições de referência das 22 tomadas. Mundo de 1080 × 1920; a câmera é um grupo transformado. */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const cam=(s,cx,cy,inner)=>{cx=clamp(cx,540/s,1080-540/s);cy=clamp(cy,960/s,1920-960/s);return G(`translate(540 960) scale(${s}) translate(${-cx} ${-cy})`,inner);};
+const semTex=f=>f().replace(texturaQuadro,'');
+const ink=inner=>`<g filter="url(#contorno)">${inner}</g>`;
+const at=(x,y,s,inner,flip)=>G(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,inner);
+
+function legenda(txt){
+ const w=txt.split(' ');let lines=[txt];
+ if(txt.length>13&&w.length>1){let best=null;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),m=Math.max(a.length,b.length);if(!best||m<best[0])best=[m,a,b];}lines=[best[1],best[2]];}
+ const maxLen=Math.max(...lines.map(l=>l.length)),fs=Math.min(118,Math.floor(840/(maxLen*.72))),lh=fs*1.08,y0=1350-(lines.length-1)*lh/2+fs*.35;
+ return lines.map((l,i)=>`<text x="540" y="${(y0+i*lh).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Arial Black,Arial,Helvetica,sans-serif" fill="#F4C543" stroke="#1B1714" stroke-width="${Math.round(fs*.17)}" stroke-linejoin="round" paint-order="stroke">${l.toUpperCase()}</text>`).join('');
+}
+
+function xicaraTopo(x,y,leite,dest){
+ const liq=dest?C.amarelo:(leite?'#D9AE72':C.cha);
+ return P(`M${x+20} ${y+20} L${x+150} ${y+60} L${x+120} ${y+96} Z`,K,0,'opacity=".18"')+E(x,y,92,92,C.papel,6)+R(x+52,y-14,46,28,C.papel,6,'rx="12"')+E(x,y,62,62,C.papel,6)+E(x,y,48,48,liq,4);
+}
+function miniXicara(x,y,dest){
+ const f=dest?C.amarelo:C.papel;
+ return E(x,y,40,9,f,4)+P(`M${x-26} ${y-44} L${x+26} ${y-44} Q${x+24} ${y-10} ${x+12} ${y-6} L${x-12} ${y-6} Q${x-24} ${y-10} ${x-26} ${y-44} Z`,f,4)+L(`M${x+24} ${y-36} Q${x+42} ${y-34} ${x+38} ${y-20} Q${x+34} ${y-12} ${x+20} ${y-16}`,5)+E(x,y-44,26,6,dest?C.vermelho:C.cha,3);
+}
+function check(x,y){return L(`M${x-26} ${y} L${x-6} ${y+22} L${x+30} ${y-26}`,22)+L(`M${x-26} ${y} L${x-6} ${y+22} L${x+30} ${y-26}`,12,C.amarelo);}
+function mostrador(cx,cy,ang){
+ let s=P(`M${cx-230} ${cy} A230 230 0 0 1 ${cx+230} ${cy} Z`,C.papel,6);
+ [[-60,'0,01'],[0,'0,05'],[60,'0,10']].forEach(([a,t])=>{const r=a*Math.PI/180,x1=cx+Math.sin(r)*170,y1=cy-Math.cos(r)*170,x2=cx+Math.sin(r)*210,y2=cy-Math.cos(r)*210;s+=L(`M${x1} ${y1} L${x2} ${y2}`,6)+T(cx+Math.sin(r)*120,cy-Math.cos(r)*120+12,34,t,a===0?C.vermelho:K,'text-anchor="middle" font-weight="800" font-family="Georgia,serif"');});
+ const r=ang*Math.PI/180;s+=L(`M${cx} ${cy} L${cx+Math.sin(r)*190} ${cy-Math.cos(r)*190}`,12,C.vermelho)+E(cx,cy,22,22,K,0);
+ return ink(s);
+}
+
+const FRAMES={
+1:()=>cam(3.4,760,1370,semTex(salaCha)+ink(P('M1040 1326 L866 1370 L868 1402 L1046 1384 Z',C.papel)+E(852,1388,18,16,C.papel,4))+L('M626 1372 L588 1372 M630 1396 L578 1396 M634 1420 L596 1420',4,K,'opacity=".6"')),
+2:()=>cam(2.3,640,1150,semTex(salaCha)+at(640,1700,1.5,bristol('frente','confiante',{cabeca:-6}))),
+3:()=>semTex(campo),
+4:()=>cam(1.35,520,1250,semTex(campo)+at(440,1640,1.25,fisher('perfil','pensativo',{bracoE:30}))),
+5:()=>cam(2.8,600,1340,semTex(salaCha)+at(560,1420,1.1,calculadora())+ink(E(758,1290,18,16,C.papel,4))+L('M720 1250 Q760 1220 800 1250',4,K,'opacity=".6"')),
+6:()=>cam(2,540,1150,semTex(campo)+at(540,1860,1.7,fisher('frente','pensativo'))),
+7:()=>cam(1.35,540,1200,semTex(salaCha)+at(300,1660,1.45,fisher('perfil','neutro',{bracoE:70,cachimbo:false}))+at(533,1178,.8,xicara())+at(800,1660,1.45,bristol('perfil','cetico',{bracoE:95}),true)),
+8:()=>cam(2.2,590,1130,semTex(salaCha)+at(620,1760,1.6,bristol('perfil','confiante',{bracoE:120}),true)),
+9:()=>cam(2.6,620,1320,semTex(salaCha)+at(620,1430,1,xicara({vapor:false}))+L('M686 1262 Q690 1300 640 1370',24)+L('M686 1262 Q690 1300 640 1370',14,'#F7F0DF')+G('translate(560 1290) rotate(55)',leiteira())),
+10:()=>cam(2.6,540,1080,semTex(salaCha)+at(540,1860,1.7,fisher('frente','cetico'))),
+11:()=>{let s=R(0,0,1080,1920,C.papel,0);for(let i=0;i<1920;i+=80)s+=R(0,i,1080,26,C.ardosia,0,'opacity=".12"');for(let i=0;i<1080;i+=80)s+=R(i,0,26,1920,C.ardosia,0,'opacity=".12"');
+ s+=P('M160 330 L1020 420 L1000 1300 L200 1240 Z',K,0,'opacity=".18"')+ink(E(540,770,400,560,C.sepia,0))+E(540,770,360,520,C.cha,4);
+ const pos=[[360,380],[720,380],[360,640],[720,640],[360,900],[720,900],[360,1160],[720,1160]];
+ pos.forEach(([x,y],i)=>s+=xicaraTopo(x,y,[0,3,4,7].includes(i)));
+ s+=L('M450 380 Q540 300 630 380',6,C.vermelho,'stroke-dasharray="16 12"')+L('M360 730 Q280 770 360 810',6,C.vermelho,'stroke-dasharray="16 12"')+L('M720 990 Q800 1030 720 1070',6,C.vermelho,'stroke-dasharray="16 12"');
+ return s;},
+12:()=>cam(2.2,590,1130,semTex(salaCha)+at(620,1760,1.6,bristol('perfil','degustando',{bracoE:0}),true)+ink(P('M640 1240 L582 1186 L600 1166 L660 1214 Z',C.papel))+G('rotate(-14 540 1170)',at(540,1176,.9,xicara()))+ink(E(584,1170,18,20,C.papel,4))),
+13:()=>{let s=semTex(salaCha)+at(540,1400,.9,bandeja());const pos=[[-165,-44],[-55,-44],[55,-44],[165,-44],[-190,8],[-65,8],[65,8],[190,8]];pos.forEach(([x,y])=>s+=check(540+x*.9,1400+y*.9-70));
+ s+=at(230,1700,1.35,fisher('frente','surpreso'))+at(860,1700,1.35,bristol('frente','triunfante',{bracoD:140}));return cam(1.3,540,1180,s);},
+14:()=>{let s=R(0,0,1080,1920,C.sepia,0)+tonal('M0 0 L1080 0 L1080 1920 L0 1920 Z')+at(540,1250,3,caderno());
+ s+=G('rotate(28 860 1000)',ink(R(845,700,34,320,C.cha,0)+P('M845 1020 L879 1020 L862 1070 Z',C.papel)+R(845,690,34,24,C.vermelho,0)))+ink(E(880,1090,22,20,C.papel,4));return s;},
+15:()=>cam(1.6,540,1050,semTex(salaCha)+R(0,0,1080,1920,K,0,'opacity=".45"')+E(540,660,170,170,C.amarelo,0,'opacity=".25"')+`<text x="540" y="760" text-anchor="middle" font-size="300" font-style="italic" font-weight="900" font-family="Georgia,serif" fill="${C.amarelo}" stroke="${K}" stroke-width="14" paint-order="stroke">p</text>`+at(540,1860,1.7,fisher('frente','surpreso'))),
+16:()=>{let s=R(0,0,1080,1920,C.papel,0);for(let r=0;r<10;r++)for(let c=0;c<7;c++){s+=miniXicara(150+c*130,240+r*100,r===5&&c===3);}return s;},
+17:()=>{let s=R(0,0,1080,1920,C.sepia,0)+P('M150 470 L1010 450 L1020 1300 L180 1320 Z',K,0,'opacity=".25"');
+ s+=ink(P('M110 430 L540 460 L540 1270 L100 1240 Z',C.papel,0)+P('M540 460 L970 430 L980 1240 L540 1270 Z',C.papel,0))+L('M540 460 L540 1270',6);
+ s+=T(320,540,40,'TABLE IV',K,'text-anchor="middle" font-weight="800" font-family="Georgia,serif"');
+ for(let i=0;i<10;i++)s+=L(`M160 ${600+i*56} L${480-(i%3)*40} ${604+i*56}`,6,K,'opacity=".35"');
+ s+=T(320,1200,46,'1925',C.vermelho,'text-anchor="middle" font-weight="800" font-family="Georgia,serif"');
+ s+=G('translate(760 1150) scale(1.35)',tabela({carimbo:false}))+R(600,940,320,70,C.vermelho,0,'opacity=".18"');
+ return cam(1.08,560,880,s);},
+18:()=>{let s=R(0,0,1080,1920,C.sepia,0)+at(540,1150,3,tabela());
+ for(let i=0;i<10;i++){const a=i*Math.PI/5,cx=540,cy=480;s+=L(`M${cx+Math.cos(a)*360} ${cy+Math.sin(a)*130} L${cx+Math.cos(a)*440} ${cy+Math.sin(a)*170}`,8);}
+ return s;},
+19:()=>cam(1.3,560,1170,semTex(salaCha)+mostrador(720,760,48)+at(330,1700,1.4,fisher('frente','pensativo',{bracoD:100}))),
+20:()=>semTex(reuniao),
+21:()=>cam(2.1,540,1120,semTex(reuniao)+at(540,1880,1.7,gestor('frente','duvida'))),
+22:()=>cam(1.4,540,1230,semTex(reuniao)+at(540,1800,1.45,gestor('frente','decidido',{bracoD:18})))
+};
+
+const COR={Gancho:C.vermelho,Contexto:C.verde,'Motivação':C.ardosia,Conflito:C.sepia,Desenvolvimento:C.cha,Reviravolta:C.amarelo,Desfecho:C.papel};
+const fmt=t=>{const s=Math.floor(t),d=Math.round((t-s)*10);return `0:${String(s).padStart(2,'0')},${d}`;};
+document.getElementById('quadros').innerHTML=SHOTS.map(s=>`<g id="f${s.n}">${FRAMES[s.n]()}${texturaQuadro}${legenda(s.leg[0][2])}</g>`).join('');
+const use=(n,lbl)=>`<svg viewBox="0 0 1080 1920" role="img" aria-label="${lbl}"><use href="#f${n}"/></svg>`;
+const total=SHOTS.reduce((a,s)=>a+(s.t1-s.t0),0),contiguo=SHOTS.every((s,i)=>i===0?s.t0===0:Math.abs(s.t0-SHOTS[i-1].t1)<1e-9),nLeg=SHOTS.reduce((a,s)=>a+s.leg.length,0);
+document.getElementById('kpis').innerHTML=`<div><b>${total.toFixed(1)} s</b>duração somada</div><div><b>${SHOTS.length}</b>tomadas</div><div><b>${nLeg}</b>legendas</div><div><b>12 fps</b>cadência do traço</div>`;
+document.getElementById('regua').innerHTML=SHOTS.map(s=>`<a href="#t${s.n}" style="flex:${s.t1-s.t0};background:${COR[s.ato]}" title="Tomada ${s.n}, ${fmt(s.t0)} a ${fmt(s.t1)}">${s.n}</a>`).join('');
+document.getElementById('atos').innerHTML=Object.entries(COR).map(([a,c])=>`<span><i style="background:${c}"></i>${a}</span>`).join('');
+document.getElementById('grade').innerHTML=SHOTS.map(s=>`<a class="q" href="#t${s.n}"><b>${s.n}</b>${use(s.n,'Tomada '+s.n)}<span>${s.plano}, ${(s.t1-s.t0).toFixed(1)} s</span></a>`).join('');
+document.getElementById('fichas').innerHTML=SHOTS.map(s=>`<article class="ficha" id="t${s.n}">${use(s.n,'Tomada '+s.n)}<div>
+ <h3>Tomada ${s.n}<small>${fmt(s.t0)} a ${fmt(s.t1)}, ${(s.t1-s.t0).toFixed(1)} s, ${s.ato}</small></h3>
+ <p class="tr">${s.trecho}</p>
+ <dl><dt>Cenário</dt><dd>${s.cenario}</dd><dt>Personagens</dt><dd>${s.pers}</dd><dt>Enquadramento</dt><dd>${s.plano}</dd><dt>Câmera</dt><dd>${s.camera}</dd><dt>Em movimento</dt><dd>${s.mov}</dd><dt>Emoção</dt><dd>${s.emo}</dd>
+ <dt>Legendas</dt><dd class="leg">${s.leg.map(l=>`<span>${fmt(l[0])} ${l[2]}</span>`).join('')}</dd><dt>Som</dt><dd>${s.som}</dd><dt>Transição</dt><dd>${s.trans}</dd></dl></div></article>`).join('');
+const planos=new Set(SHOTS.map(s=>s.plano.replace(' zenital',''))),cams=new Set(SHOTS.map(s=>s.camera.split(' ')[0]));
+const maxPal=Math.max(...SHOTS.flatMap(s=>s.leg.map(l=>l[2].split(' ').length))),minPal=Math.min(...SHOTS.flatMap(s=>s.leg.map(l=>l[2].split(' ').length)));
+const durs=SHOTS.map(s=>s.t1-s.t0);
+document.getElementById('ok').innerHTML=[
+ `Soma das durações: ${total.toFixed(1)} s, com tomadas contíguas ${contiguo?'sem lacunas':'COM LACUNAS'}.`,
+ `Primeira tomada: ${SHOTS[0].plano.toLowerCase()}. Nenhum plano aberto na abertura.`,
+ `Duração por tomada entre ${Math.min(...durs).toFixed(1)} e ${Math.max(...durs).toFixed(1)} s.`,
+ `${planos.size} enquadramentos distintos: ${[...planos].join(', ').toLowerCase()}.`,
+ `Legendas com ${minPal} a ${maxPal} palavras, todas dentro da faixa entre y 1240 e 1460.`,
+ `Personagens e cenários gerados pelas mesmas funções da prancha aprovada.`
+].map(t=>`<div>${t}</div>`).join('');
+}
+</script>

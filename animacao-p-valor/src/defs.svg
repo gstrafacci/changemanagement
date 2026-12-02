@@ -1,0 +1,24 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="contorno" x="-15%" y="-15%" width="130%" height="130%">
+   <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/>
+   <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="n"/>
+   <feDisplacementMap in="d" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="dd"/>
+   <feFlood flood-color="#1B1714"/>
+   <feComposite in2="dd" operator="in" result="tinta"/>
+   <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" result="src"/>
+   <feMerge><feMergeNode in="tinta"/><feMergeNode in="src"/></feMerge>
+  </filter>
+  <filter id="tremor" x="-5%" y="-5%" width="110%" height="110%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="n"/>
+   <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="papel" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="fino"/>
+   <feColorMatrix in="fino" type="matrix" values="0 0 0 0 .48  0 0 0 0 .35  0 0 0 0 .2  .45 0 0 0 -.12" result="a"/>
+   <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="2" result="manchas"/>
+   <feColorMatrix in="manchas" type="matrix" values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .15  .35 0 0 0 -.12" result="b"/>
+   <feMerge><feMergeNode in="b"/><feMergeNode in="a"/></feMerge>
+  </filter>
+ </defs>
+</svg>

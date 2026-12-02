@@ -1,0 +1,119 @@
+<title>Storyboard p-valor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion: storyboard de estúdio, mesma folha de papel da prancha aprovada
+   IDEA parede de quadros numerados presa com fita, seguida da ficha técnica de cada tomada
+   PICTURE a grade de 22 quadros 9:16 e a régua de tempo proporcional dos atos
+   COLOUR papel, tinta e as seis cores de base; amarelo e vermelho só para legenda e marcações
+   TYPE Georgia para títulos, sans do sistema para fichas
+   LAYOUT régua de tempo no topo; grade de quadros; fichas em duas colunas que viram uma no celular */
+:root{color-scheme:light;--papel:#EFE2C4;--tinta:#1B1714;--sepia:#7A4A2E;--cha:#C98A3D;--verde:#6E8B4E;--ardosia:#3F5468;--amarelo:#F4C543;--vermelho:#D8432E}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--papel);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;margin:0}
+.textura{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;z-index:50}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5.4vw,58px);font-weight:900}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;margin-bottom:16px}
+.hero{background:var(--tinta);color:var(--papel)}
+.hero p{max-width:70ch;margin:12px 0 0;color:#e6d8b8}
+.hero h1 span{color:var(--amarelo)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+.kpis div{font-size:14px}
+.kpis b{display:block;font:900 30px/1 Georgia,serif;color:var(--amarelo)}
+.regua{display:flex;height:58px;border:3px solid var(--papel);margin-top:24px}
+.regua a{display:flex;align-items:center;justify-content:center;color:var(--tinta);text-decoration:none;font:800 13px system-ui;border-right:2px solid var(--tinta)}
+.regua a:last-child{border-right:0}
+.atos{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px}
+.atos i{display:inline-block;width:14px;height:14px;border:2px solid var(--papel);vertical-align:-2px;margin-right:6px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.q{position:relative;text-decoration:none;color:var(--tinta)}
+.q svg{display:block;width:100%;height:auto;border:3px solid var(--tinta);background:var(--tinta)}
+.q b{position:absolute;top:6px;left:6px;background:var(--tinta);color:var(--amarelo);font:900 15px/1 Georgia,serif;padding:5px 7px}
+.q span{display:block;font-size:12px;font-weight:700;margin-top:4px}
+.fichas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ficha{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;border:3px solid var(--tinta);background:#fff6;padding:14px;scroll-margin-top:16px}
+.ficha svg{display:block;width:100%;height:auto;border:2px solid var(--tinta)}
+.ficha h3{margin:0 0 4px;font:900 22px/1.1 Georgia,serif}
+.ficha h3 small{font:700 13px system-ui;margin-left:8px;color:var(--sepia)}
+.ficha .tr{font-style:italic;margin:0 0 8px}
+.ficha dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 10px;margin:0;font-size:14px;line-height:1.35}
+.ficha dt{font-weight:800}
+.ficha dd{margin:0}
+.leg{display:flex;flex-wrap:wrap;gap:4px}
+.leg span{background:var(--tinta);color:var(--amarelo);font:800 12px system-ui;padding:2px 6px;white-space:nowrap}
+.ok{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px 22px;font-size:15px}
+.ok div{border-top:3px solid var(--tinta);padding-top:8px}
+@media(max-width:980px){.fichas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ficha{grid-template-columns:110px minmax(0,1fr)}.ficha dl{grid-template-columns:minmax(0,1fr)}.ficha dt{margin-top:4px}.grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.q span{display:none}}
+</style>
+
+<!--DEFS-->
+<svg class="textura" aria-hidden="true"><rect width="100%" height="100%" filter="url(#papel)"/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="quadros"></defs></svg>
+
+<header class="band hero">
+ <div class="wrap">
+  <h1>O chá que criou o <span>p-valor</span>: storyboard</h1>
+  <p>Vinte e duas tomadas para 60 segundos exatos, abrindo em plano de detalhe. Cada quadro abaixo foi composto com os mesmos personagens, cenários e objetos da prancha aprovada, e mostra a primeira legenda da tomada na posição real.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="regua" id="regua" aria-label="Régua de tempo das tomadas"></div>
+  <div class="atos" id="atos"></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Grade de quadros</h2>
+  <div class="grade" id="grade"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Ficha técnica por tomada</h2>
+  <div class="fichas" id="fichas"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Verificações</h2>
+  <div class="ok" id="ok"></div>
+ </div>
+</section>
+
+<script>
+{
+/*ARTE*/
+/*SHOTS*/
+/*FRAMES*/
+const COR={Gancho:C.vermelho,Contexto:C.verde,'Motivação':C.ardosia,Conflito:C.sepia,Desenvolvimento:C.cha,Reviravolta:C.amarelo,Desfecho:C.papel};
+const fmt=t=>{const s=Math.floor(t),d=Math.round((t-s)*10);return `0:${String(s).padStart(2,'0')},${d}`;};
+document.getElementById('quadros').innerHTML=SHOTS.map(s=>`<g id="f${s.n}">${FRAMES[s.n]()}${texturaQuadro}${legenda(s.leg[0][2])}</g>`).join('');
+const use=(n,lbl)=>`<svg viewBox="0 0 1080 1920" role="img" aria-label="${lbl}"><use href="#f${n}"/></svg>`;
+const total=SHOTS.reduce((a,s)=>a+(s.t1-s.t0),0),contiguo=SHOTS.every((s,i)=>i===0?s.t0===0:Math.abs(s.t0-SHOTS[i-1].t1)<1e-9),nLeg=SHOTS.reduce((a,s)=>a+s.leg.length,0);
+document.getElementById('kpis').innerHTML=`<div><b>${total.toFixed(1)} s</b>duração somada</div><div><b>${SHOTS.length}</b>tomadas</div><div><b>${nLeg}</b>legendas</div><div><b>12 fps</b>cadência do traço</div>`;
+document.getElementById('regua').innerHTML=SHOTS.map(s=>`<a href="#t${s.n}" style="flex:${s.t1-s.t0};background:${COR[s.ato]}" title="Tomada ${s.n}, ${fmt(s.t0)} a ${fmt(s.t1)}">${s.n}</a>`).join('');
+document.getElementById('atos').innerHTML=Object.entries(COR).map(([a,c])=>`<span><i style="background:${c}"></i>${a}</span>`).join('');
+document.getElementById('grade').innerHTML=SHOTS.map(s=>`<a class="q" href="#t${s.n}"><b>${s.n}</b>${use(s.n,'Tomada '+s.n)}<span>${s.plano}, ${(s.t1-s.t0).toFixed(1)} s</span></a>`).join('');
+document.getElementById('fichas').innerHTML=SHOTS.map(s=>`<article class="ficha" id="t${s.n}">${use(s.n,'Tomada '+s.n)}<div>
+ <h3>Tomada ${s.n}<small>${fmt(s.t0)} a ${fmt(s.t1)}, ${(s.t1-s.t0).toFixed(1)} s, ${s.ato}</small></h3>
+ <p class="tr">${s.trecho}</p>
+ <dl><dt>Cenário</dt><dd>${s.cenario}</dd><dt>Personagens</dt><dd>${s.pers}</dd><dt>Enquadramento</dt><dd>${s.plano}</dd><dt>Câmera</dt><dd>${s.camera}</dd><dt>Em movimento</dt><dd>${s.mov}</dd><dt>Emoção</dt><dd>${s.emo}</dd>
+ <dt>Legendas</dt><dd class="leg">${s.leg.map(l=>`<span>${fmt(l[0])} ${l[2]}</span>`).join('')}</dd><dt>Som</dt><dd>${s.som}</dd><dt>Transição</dt><dd>${s.trans}</dd></dl></div></article>`).join('');
+const planos=new Set(SHOTS.map(s=>s.plano.replace(' zenital',''))),cams=new Set(SHOTS.map(s=>s.camera.split(' ')[0]));
+const maxPal=Math.max(...SHOTS.flatMap(s=>s.leg.map(l=>l[2].split(' ').length))),minPal=Math.min(...SHOTS.flatMap(s=>s.leg.map(l=>l[2].split(' ').length)));
+const durs=SHOTS.map(s=>s.t1-s.t0);
+document.getElementById('ok').innerHTML=[
+ `Soma das durações: ${total.toFixed(1)} s, com tomadas contíguas ${contiguo?'sem lacunas':'COM LACUNAS'}.`,
+ `Primeira tomada: ${SHOTS[0].plano.toLowerCase()}. Nenhum plano aberto na abertura.`,
+ `Duração por tomada entre ${Math.min(...durs).toFixed(1)} e ${Math.max(...durs).toFixed(1)} s.`,
+ `${planos.size} enquadramentos distintos: ${[...planos].join(', ').toLowerCase()}.`,
+ `Legendas com ${minPal} a ${maxPal} palavras, todas dentro da faixa entre y 1240 e 1460.`,
+ `Personagens e cenários gerados pelas mesmas funções da prancha aprovada.`
+].map(t=>`<div>${t}</div>`).join('');
+}
+</script>
