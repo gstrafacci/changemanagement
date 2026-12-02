@@ -569,8 +569,8 @@ function desenha(t,q){
 
 /* ---------- SOM: Web Audio, tudo sintetizado ---------- */
 let AC=null,MS=null,RUIDO=null;
-function audioIni(){
- AC=new (window.AudioContext||window.webkitAudioContext)();
+function audioIni(ctx){
+ AC=ctx||new (window.AudioContext||window.webkitAudioContext)();
  const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(AC.destination);
  MS=AC.createGain();MS.gain.value=.9;MS.connect(comp);
  RUIDO=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=RUIDO.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
@@ -647,7 +647,13 @@ function reiniciar(){cancelAnimationFrame(raf);tocando=false;ultimaLeg=null;dese
 $('iniciar').addEventListener('click',iniciar);
 btnR.addEventListener('click',reiniciar);
 desenha(0,0);legEl.innerHTML='';ultimaLeg=null;
-window.__anim={quadro,desenha,DUR,SHOTS,pular:x=>{inicio-=x*1000;}};
+window.__anim={quadro,desenha,DUR,SHOTS,pular:x=>{inicio-=x*1000;},
+ audioOffline:async()=>{const sr=48000;audioIni(new OfflineAudioContext(2,Math.ceil(sr*DUR),sr));agenda(0.02);const buf=await AC.startRendering();AC=null;
+  const n=buf.length,L=buf.getChannelData(0),Rr=buf.getChannelData(1),out=new DataView(new ArrayBuffer(44+n*4));
+  const w=(o,str)=>{for(let i=0;i<str.length;i++)out.setUint8(o+i,str.charCodeAt(i));};
+  w(0,'RIFF');out.setUint32(4,36+n*4,true);w(8,'WAVE');w(12,'fmt ');out.setUint32(16,16,true);out.setUint16(20,1,true);out.setUint16(22,2,true);out.setUint32(24,sr,true);out.setUint32(28,sr*4,true);out.setUint16(32,4,true);out.setUint16(34,16,true);w(36,'data');out.setUint32(40,n*4,true);
+  for(let i=0;i<n;i++){out.setInt16(44+i*4,Math.max(-1,Math.min(1,L[i]))*32767,true);out.setInt16(46+i*4,Math.max(-1,Math.min(1,Rr[i]))*32767,true);}
+  let bin='';const u=new Uint8Array(out.buffer);for(let i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(bin);}};
 }
 </script>
 </body>
